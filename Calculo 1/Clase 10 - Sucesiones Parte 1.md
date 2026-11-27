@@ -94,7 +94,7 @@ En el contexto de sucesiones, los índices pertenecerán a $\mathbb{N}^{*}$. Por
 la notación formal es $\{a_n\}_{n\in\mathbb{N}^{*}}$; sin embargo, para aligerar la
 escritura, en esta clase se usará
 $$
-\{a_n\}_{n\in\mathbb{N}}
+\{a_n\}_{n\in\mathbb{N}}=\{a_1,a_2,a_3,...\}
 $$
 con el acuerdo de que el índice comienza en $1$, salvo indicación expresa en contrario.
 
