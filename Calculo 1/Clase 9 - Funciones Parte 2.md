@@ -94,8 +94,8 @@ se obtiene aplicando a la gráfica de $g$, en orden, las siguientes transformaci
 3. Escalado vertical por factor $|a|$ (y reflexión respecto al eje $X$ si $a < 0$).
 4. Traslación vertical de $k$ unidades.
 
-**Demostración:**
-Comenzamos con $y = g(x)$. Sustituimos $x$ por $b(x - h)$, lo cual comprime o expande horizontalmente la gráfica y luego la desplaza $h$ unidades. Después multiplicamos por $a$, lo que escala verticalmente la imagen, y finalmente sumamos $k$, lo que desplaza la gráfica verticalmente. Cada operación actúa sobre el resultado de la anterior, de modo que el orden indicado es el correcto. $\blacksquare$
+**Demostración (idea intuitiva):**
+Comenzamos con $y = g(x)$. Sustituimos $x$ por $b(x - h)$, lo cual comprime o expande horizontalmente la gráfica y luego la desplaza $h$ unidades. Después multiplicamos por $a$, lo que escala verticalmente la imagen, y finalmente sumamos $k$, lo que desplaza la gráfica verticalmente. Cada operación actúa sobre el resultado de la anterior, de modo que el orden indicado es el correcto. $\square$
 
 **Ejemplo 1.6 (Transformación de la parábola):**
 Graficar $f(x) = \dfrac{x^2}{2} + 5$.
@@ -107,11 +107,11 @@ Las transformaciones son, en orden:
 
 - **Contracción vertical** por $\dfrac{1}{2}$: $\quad g(x) = x^2 \;\longrightarrow\; \dfrac{x^2}{2}$
 
-PONER GRAFICA AQUI: parábola $y = x^2$ contraída verticalmente por factor $1/2$, mostrando $y = x^2/2$.
+![Parábola y = x² y su contracción vertical y = x²/2 por factor 1/2](../Recursos/parabola_contraccion_vertical.png)
 
 - **Traslación vertical** $+5$: $\quad \dfrac{x^2}{2} \;\longrightarrow\; \dfrac{x^2}{2} + 5$
 
-PONER GRAFICA AQUI: parábola $y = x^2/2$ trasladada 5 unidades hacia arriba, mostrando $y = x^2/2 + 5$.
+![Parábola y = x²/2 trasladada 5 unidades hacia arriba, obteniendo y = x²/2 + 5](../Recursos/parabola_traslacion_vertical.png)
 
 **Ejemplo 1.7 (Desplazamiento horizontal con factor de escala):**
 Determinar el desplazamiento que lleva $f(x) = |3x|$ a $g(x) = |3x + 1|$.
@@ -193,8 +193,10 @@ x' = -\sin(x) \\
 y' = x
 \end{cases}
 $$
-![Gráfica de x' = -sin(y') obtenida al rotar la función seno un ángulo π/2](../Recursos/sin(x)_rotado.png)
+
 Dado que $x = y'$, la nueva curva satisface $x' = -\sin(y')$. Esta curva oscila verticalmente y falla la prueba de la línea vertical: existen infinitos valores de $y'$ para un mismo $x'$, por ejemplo cuando $x' = 0$ se tiene $y' = n\pi$ para todo $n \in \mathbb{Z}$. Por tanto, la rotación no conserva la estructura de función.
+
+![Gráfica de x' = -sin(y') obtenida al rotar la función seno un ángulo π/2](../Recursos/seno_rotado.png)
 
 ### 1.6 Aplicaciones
 
@@ -217,11 +219,12 @@ Las transformaciones de funciones aparecen en múltiples contextos:
 > **Observación (funciones que no son funciones):** Las reflexiones oblicuas y las rotaciones transforman gráficas de funciones en curvas generales del plano. Estas curvas deben estudiarse con herramientas de geometría analítica o, más adelante, con parametrizaciones.
 
 ---
+
 ## 2. Simetría de Funciones (Paridad)
 
 Al estudiar transformaciones geométricas surgen preguntas naturales: ¿qué funciones se ven iguales al reflejarse en el eje vertical? ¿cuáles se reproducen al rotarse 180° alrededor del origen? Estas simetrías no son solo curiosidades visuales: simplifican cálculos, permiten predecir comportamientos y aparecen en modelos físicos donde ciertas cantidades deben conservarse ante cambios de signo. El lenguaje matemático que captura estas ideas es el de **funciones pares e impares**.
 
-> **Nota histórica:** La clasificación de funciones según su comportamiento ante el cambio $x \mapsto -x$ es tan antigua como el estudio de las series de potencias en el siglo XVIII. **Leonhard Euler** observó que muchas funciones elementales podían separarse en partes simétricas y antisimétricas, lo que resultó esencial para el desarrollo del análisis de Fourier en el siglo XIX. Hoy en día, la paridad sigue siendo una herramienta básica en física, ingeniería y teoría de señales.
+> **Nota histórica:** La clasificación de funciones según su comportamiento ante el cambio $x \mapsto -x$ aparece de forma natural en el estudio de las series de potencias del siglo XVIII: la serie de una función par contiene únicamente potencias pares, y la de una función impar, únicamente potencias impares. La misma distinción reaparece en el análisis de Fourier del siglo XIX, donde las series de cosenos y de senos corresponden a las componentes par e impar de una función. Hoy en día, la paridad sigue siendo una herramienta básica en física, ingeniería y teoría de señales.
 
 ### 2.1 Funciones pares e impares
 
@@ -266,15 +269,23 @@ Sean $f$ y $g$ funciones con dominio simétrico respecto al origen.
    - Impar $\cdot$ Impar $=$ Par.
    - Par $\cdot$ Impar $=$ Impar.
 
-3. **Composición:**
-   - Si $g$ es par, entonces $g \circ f$ es par cualquiera sea $f$.
-   - Si $g$ es impar y $f$ es impar, entonces $g \circ f$ es impar.
-   - Si $g$ es impar y $f$ es par, entonces $g \circ f$ es par.
+3. **Composición** (siempre que $g\circ f$ esté definida y su dominio sea simétrico respecto al origen):
+   - Si $f$ es par, entonces $g \circ f$ es par, cualquiera sea $g$.
+   - Si $f$ es impar y $g$ es par, entonces $g \circ f$ es par.
+   - Si $f$ es impar y $g$ es impar, entonces $g \circ f$ es impar.
 
-**Demostración (producto de dos funciones impares):**
-Sean $f$ y $g$ funciones impares. Entonces:
+> **Advertencia:** La paridad de $g$ por sí sola no basta. Por ejemplo, $g(x)=x^2$ es par, pero para $f(x)=x+1$ (que no es par ni impar) la composición $(g\circ f)(x)=(x+1)^2$ no es par.
+
+**Demostración:**
+Se verifica cada afirmación evaluando en $-x$ y usando la definición de paridad.
+
+*Suma.* Si $f$ y $g$ son pares, $(f+g)(-x)=f(-x)+g(-x)=f(x)+g(x)=(f+g)(x)$. Si ambas son impares, $(f+g)(-x)=-f(x)-g(x)=-(f+g)(x)$. Para $f(x)=x^2$ (par) y $g(x)=x$ (impar), $(f+g)(x)=x^2+x$ cumple $(f+g)(1)=2$ y $(f+g)(-1)=0$, de modo que no es par ni impar.
+
+*Producto.* Si $f$ y $g$ son impares:
 $$(f \cdot g)(-x) = f(-x) \cdot g(-x) = \bigl(-f(x)\bigr) \cdot \bigl(-g(x)\bigr) = f(x) \cdot g(x) = (f \cdot g)(x)$$
-Por tanto, $f \cdot g$ es par. Las demás afirmaciones se demuestran de forma análoga. $\blacksquare$
+Si ambas son pares, $(f\cdot g)(-x)=f(x)g(x)$. Si $f$ es par y $g$ impar, $(f\cdot g)(-x)=f(x)\bigl(-g(x)\bigr)=-(f\cdot g)(x)$.
+
+*Composición.* Si $f$ es par, $(g\circ f)(-x)=g\bigl(f(-x)\bigr)=g\bigl(f(x)\bigr)=(g\circ f)(x)$. Si $f$ es impar y $g$ es par, $(g\circ f)(-x)=g\bigl(-f(x)\bigr)=g\bigl(f(x)\bigr)$. Si $f$ y $g$ son impares, $(g\circ f)(-x)=g\bigl(-f(x)\bigr)=-g\bigl(f(x)\bigr)$. $\blacksquare$
 
 **Ejemplo 2.3:**
 La función $h(x) = x^2 \sin(x)$ es impar, pues $x^2$ es par, $\sin(x)$ es impar, y el producto de una función par por una impar es impar. En efecto:
@@ -355,11 +366,12 @@ La clasificación según paridad simplifica muchos problemas prácticos:
 
 > **Observación (dominio simétrico):** La noción de paridad solo tiene sentido cuando el dominio de la función es simétrico respecto al origen. Por ejemplo, $f(x) = \sqrt{x}$ no puede clasificarse como par ni impar porque su dominio $[0, +\infty)$ no contiene valores negativos.
 
-> **Observación (cero en el origen):** Si $f$ es impar y $0 \in D$, entonces $f(0) = -f(0)$, lo que implica $f(0) = 0$. Esto explica por qué las funciones impares elementales como $\sin(x)$, $x^3$ y $1/x$ (en su dominio extendido) pasan por el origen o tienen una discontinuidad allí.
+> **Observación (cero en el origen):** Si $f$ es impar y $0 \in D$, entonces $f(0) = -f(0)$, lo que implica $f(0) = 0$. Esto explica por qué las funciones impares elementales como $\sin(x)$ y $x^3$ pasan por el origen. La función $1/x$ también es impar, pero $0 \notin D$, de modo que no hay condición sobre $f(0)$.
 
 > **Observación (paridad y reflexiones):** La relación con las reflexiones estudiadas en la Sección 1 es directa: una función par es invariante bajo reflexión respecto al eje $Y$, mientras que una función impar es invariante bajo la composición de reflexiones respecto a los ejes $X$ e $Y$.
 
 ---
+
 ## 3. Funciones Definidas a Tramos
 
 Muchas situaciones cotidianas cambian de regla según el valor de una variable. Una tarifa telefónica cobra distinto antes y después de cierta cantidad de minutos; un impuesto aplica porcentajes diferentes según rangos de ingreso; una señal eléctrica se activa solo cuando supera un umbral. En matemáticas, estas reglas se expresan mediante **funciones definidas a tramos**: una única función que usa distintas fórmulas en distintas partes de su dominio.
@@ -499,6 +511,7 @@ Las funciones a tramos modelan situaciones donde la regla de asignación cambia 
 > **Observación (extensión futura):** Las funciones a tramos son un terreno natural para estudiar continuidad, derivabilidad e integrabilidad. Muchas de las funciones "patológicas" que motivaron la rigurosización del análisis en el siglo XIX fueron construidas precisamente mediante definiciones a tramos o como límites de ellas.
 
 ---
+
 ## 4. Funciones Especiales y Funciones Peculiares
 
 La definición de función es deliberadamente amplia: una regla que asigna a cada elemento de un conjunto exactamente un elemento de otro conjunto. Los polinomios, exponenciales, logaritmos y trigonométricas son ejemplos suaves y predecibles, pero la definición no exige ninguna de esas cualidades. A lo largo de la historia han surgido funciones con comportamientos irregulares que resultaron esenciales para comprender qué es posible dentro del análisis matemático y para modelar fenómenos donde las reglas cambian de manera abrupta.
@@ -676,7 +689,7 @@ Ambas funciones se mencionan aquí como cultura general; su estudio formal corre
 En ingeniería, las señales periódicas no siempre tienen forma sinusoidal. Las ondas cuadrada y triangular son ejemplos de funciones periódicas con cambios abruptos o pendientes constantes.
 
 **Definición 4.15 (Onda cuadrada):**
-La onda cuadrada de período $2\pi$ que alterna entre $1$ y $-1$ puede expresarse como:
+La onda cuadrada de período $2\pi$ que alterna entre $1$ y $-1$ (y vale $0$ en los múltiplos de $\pi$, donde el seno se anula) puede expresarse como:
 $$f(x) = \operatorname{sgn}(\sin(x))$$
 
 Modela señales digitales y señales de reloj en sistemas computacionales.
@@ -708,6 +721,7 @@ Las funciones especiales y las funciones con discontinuidades aparecen en múlti
 > **Observación (relación con funciones a tramos):** Muchas funciones de esta sección, como el valor absoluto, la función rampa, la función signo, la de Heaviside y las ondas cuadrada y triangular, son ejemplos de funciones definidas a tramos.
 
 ---
+
 ## 5. Periodicidad
 
 Muchos fenómenos naturales y tecnológicos se repiten a intervalos regulares: el latido cardíaco, las estaciones del año, el movimiento de un péndulo, la oscilación de un circuito eléctrico o las ondas de sonido. Matemáticamente, estos comportamientos se modelan mediante **funciones periódicas**, cuya utilidad principal radica en que basta estudiar un solo ciclo para conocer la función en toda su extensión.
@@ -769,7 +783,9 @@ Sea $P = \frac{T}{|c|}$. Entonces:
 $$g(x + P) = f\bigl(c(x + P)\bigr) = f(cx + cP) = f\left(cx + \frac{c}{|c|}T\right)$$
 Como $f$ es periódica con período $T$, se tiene $f\left(cx + \frac{c}{|c|}T\right) = f(cx) = g(x)$. Por tanto, $P$ es un período de $g$.
 
-La afirmación sobre el período fundamental requiere demostrar que no existe un período positivo menor que $P$; este paso se omite aquí porque utiliza propiedades de la función $f$ que se estudian en cursos de análisis. $\blacksquare$
+Para probar que $P$ es el período fundamental de $g$ (con $D = \mathbb{R}$), supongamos que existe un período $P'$ de $g$ con $0 < P' < P$. Entonces, para todo $x \in \mathbb{R}$:
+$$f(cx + cP') = g(x + P') = g(x) = f(cx)$$
+Como $u = cx$ recorre todo $\mathbb{R}$, se tiene $f(u + cP') = f(u)$ para todo $u$. Si $c < 0$, al evaluar en $u + |c|P'$ se obtiene $f(u + |c|P') = f(u)$, de modo que en ambos casos $|c|P'$ es un período positivo de $f$. Pero $|c|P' < |c|P = T$, lo que contradice que $T$ sea el período fundamental de $f$. Por tanto, $P$ es el período fundamental de $g$. $\blacksquare$
 
 **Ejemplo 5.4:**
 Determinar el período de $h(x) = \sin(3x)$.
@@ -816,11 +832,15 @@ Determinar si $p(x) = \sin(x) + \sin(\pi x)$ es periódica.
 Los períodos de las componentes son:
 $$T_1 = 2\pi, \qquad T_2 = \frac{2\pi}{\pi} = 2$$
 
-Si $p$ fuera periódica con período $T$, entonces $T$ debería ser múltiplo entero de ambos períodos. Es decir, existirían $n, m \in \mathbb{N}$ tales que:
-$$T = n \cdot 2\pi = m \cdot 2$$
-
-Despejando se obtendría:
-$$\pi = \frac{m}{n}$$
+Si $p$ fuera periódica con período $T > 0$, la igualdad $p(x + T) = p(x)$ equivaldría, por la identidad de suma a producto $\sin A - \sin B = 2\sin\frac{A - B}{2}\cos\frac{A + B}{2}$, a:
+$$\sin\frac{T}{2}\cos\left(x + \frac{T}{2}\right) + \sin\frac{\pi T}{2}\cos\left(\pi x + \frac{\pi T}{2}\right) = 0, \quad \forall x \in \mathbb{R}$$
+Evaluando en $x = -\frac{T}{2}$ y en $x = -\frac{T}{2} + 2\pi$ se obtiene:
+$$\begin{align}
+\sin\frac{T}{2} + \sin\frac{\pi T}{2} &= 0 \\
+\sin\frac{T}{2} + \sin\frac{\pi T}{2}\cos(2\pi^2) &= 0
+\end{align}$$
+Restando: $\sin\frac{\pi T}{2}\bigl(1 - \cos(2\pi^2)\bigr) = 0$. Como $2\pi^2$ no es un múltiplo entero de $2\pi$ (si lo fuera, $\pi$ sería entero), se tiene $\cos(2\pi^2) \neq 1$, y por tanto $\sin\frac{\pi T}{2} = 0$ y también $\sin\frac{T}{2} = 0$. Existirían entonces enteros positivos $j, l$ con $T = 2j\pi$ y $T = 2l$, es decir:
+$$\pi = \frac{l}{j}$$
 
 lo cual es imposible porque $\pi$ es irracional. Por tanto, $p(x)$ **no es periódica**. Este tipo de funciones se denomina **cuasiperiódica** y aparece en física, por ejemplo en el estudio de cristales cuasicristalinos.
 
@@ -835,10 +855,12 @@ La función $f(x) = \{\sin(x)\}$ compone la parte fraccionaria con el seno. Dond
 La función $f(x) = \lfloor \sin(x) \rfloor$ toma solo los valores $-1$, $0$ y $1$. Es una función escalonada periódica que ilustra cómo una función discontinua puede surgir de una función continua.
 
 **Ejemplo 5.11 (Seno rectificado por signo del coseno):**
-La función $f(x) = \sin(x) \cdot \operatorname{sgn}(\cos(x))$ coincide con $\sin(x)$ cuando $\cos(x) > 0$ y con $-\sin(x)$ cuando $\cos(x) < 0$. Presenta discontinuidades de salto en los múltiplos impares de $\frac{\pi}{2}$.
+La función $f(x) = \sin(x) \cdot \operatorname{sgn}(\cos(x))$ coincide con $\sin(x)$ cuando $\cos(x) > 0$ y con $-\sin(x)$ cuando $\cos(x) < 0$. Presenta discontinuidades de salto en los múltiplos impares de $\frac{\pi}{2}$. Además, como $f(x+\pi) = (-\sin x)\bigl(-\operatorname{sgn}(\cos x)\bigr) = f(x)$, es periódica de período $\pi$.
 
 **Ejemplo 5.12 (Alternancia de domos):**
-La función $f(x) = (-1)^{\lfloor x \rfloor} \sin(\pi x)$ alterna de signo en cada intervalo entero. Es continua en todo $\mathbb{R}$ y periódica de período $2$, aunque su construcción utilice una función escalonada.
+La función $f(x) = (-1)^{\lfloor x \rfloor} \sin(\pi x)$ invierte el signo del seno en cada intervalo $[n, n+1)$ con $n$ impar. Como en $[n, n+1)$ el factor $\sin(\pi x)$ tiene el signo de $(-1)^n$, el producto es siempre no negativo:
+$$f(x) = |\sin(\pi x)|$$
+Es una sucesión de domos de período fundamental $1$, continua en todo $\mathbb{R}$, aunque su construcción utilice una función escalonada.
 
 **Ejemplo 5.13 (Oscilación rápida cerca de las raíces):**
 La función $f(x) = \sin\!\left(\frac{1}{\sin(x)}\right)$ está definida siempre que $\sin(x) \neq 0$. Cerca de los múltiplos de $\pi$, el argumento $\frac{1}{\sin(x)}$ crece en magnitud sin cota, por lo que la función oscila cada vez más rápido. No puede graficarse con precisión en esas vecindades.
@@ -863,7 +885,7 @@ Las funciones periódicas son centrales en múltiples disciplinas:
 
 > **Observación (período y dominio):** La definición de función periódica exige que si $x \in D$, entonces $x + T \in D$. Por tanto, funciones definidas en dominios acotados no pueden ser periódicas salvo que el dominio tenga una estructura especial.
 
-> **Observación (suma de funciones periódicas):** La suma de dos funciones periódicas es periódica solo si los cocientes de sus períodos son números racionales. Si los períodos son inconmensurables, como en el Ejemplo 5.8, la suma es cuasiperiódica.
+> **Observación (suma de funciones periódicas):** La suma de dos funciones periódicas es periódica cuando el cociente de sus períodos es un número racional, con período común igual a un múltiplo de ambos. Si las funciones son continuas, no constantes y sus períodos fundamentales son inconmensurables, como en el Ejemplo 5.8, la suma no es periódica y se denomina cuasiperiódica.
 
 > **Observación (series de Fourier):** Toda función periódica suficientemente regular puede aproximarse mediante una suma infinita de senos y cosenos. Este resultado justifica por qué el estudio detallado de las funciones trigonométricas es tan importante en matemáticas aplicadas.
 
@@ -877,7 +899,7 @@ Pensemos en un cable eléctrico colgado entre dos postes, una cadena suspendida 
 
 ### 6.1 Origen analítico: la descomposición de la exponencial
 
-En la Sección 2.3 se introdujo el Teorema de Descomposición de Paridad, el cual establece que cualquier función real sobre un dominio simétrico puede expresarse de manera única como la suma de una función par y una función impar. Al aplicar este teorema a la función exponencial elemental $f(x) = e^x$, se obtienen de manera natural sus dos componentes de paridad:
+En la Sección 2.3 se introdujo el Teorema de Descomposición de Paridad, el cual establece que cualquier función real sobre un dominio simétrico puede expresarse de manera única como la suma de una función par y una función impar. Como ya se vio en el Ejemplo 2.5, al aplicar este teorema a la función exponencial elemental $f(x) = e^x$ se obtienen de manera natural sus dos componentes de paridad:
 
 - **Componente par (Coseno hiperbólico):**
   $$f_{\text{par}}(x) = \dfrac{e^x + e^{-x}}{2}$$
@@ -889,6 +911,7 @@ Estas componentes estructuran una de las familias más importantes del análisis
 $$e^x = \cosh(x) + \sinh(x)$$
 
 > **Nota de conexión algebraica:** Mediante la fórmula de Euler ($e^{ix} = \cos(x) + i\sin(x)$), las funciones trigonométricas y las hiperbólicas se conectan a través de argumentos imaginarios: $\cos(ix) = \cosh(x)$ y $\sin(ix) = i\sinh(x)$. Esta correspondencia y su demostración formal se estudiarán en detalle en el curso de Álgebra. En este curso de Cálculo nos limitaremos a su análisis real.
+
 ### 6.2 Definiciones formales y analogía geométrica
 
 **Definición 6.1 (Seno hiperbólico y Coseno hiperbólico):**
@@ -904,15 +927,15 @@ Antes de explorar la analogía geométrica que les da nombre, conviene visualiza
 | $\sinh(x)$ | $-27.29$ | $-10.02$ | $-3.63$ | $-1.18$ | $0$ | $1.18$ | $3.63$ | $10.02$ | $27.29$ |
 | $\cosh(x)$ | $27.31$ | $10.07$ | $3.76$ | $1.54$ | $1$ | $1.54$ | $3.76$ | $10.07$ | $27.31$ |
 
-PONER GRAFICA AQUI: gráficas de $y = \sinh(x)$ y $y = \cosh(x)$ en el mismo sistema de ejes, destacando el mínimo $(0, 1)$ de $\cosh$ y el origen para $\sinh$.
+![Gráficas de sinh(x) y cosh(x), con el mínimo (0, 1) de cosh y el origen de sinh](../Recursos/sinh_cosh.png)
 
 La denominación "hiperbólicas" proviene de una analogía geométrica exacta con las funciones trigonométricas. En trigonometría ordinaria, al variar un parámetro angular $t$, el punto $(\cos(t), \sin(t))$ describe la **circunferencia unitaria** $x^2 + y^2 = 1$. En el caso hiperbólico, al variar un parámetro real $t$, el punto $(\cosh(t), \sinh(t))$ satisface:
 
 $$\cosh^2(t) - \sinh^2(t) = 1$$
 
-por el Teorema 6.1, de modo que describe la rama derecha de la **hipérbola equilátera unitaria** $x^2 - y^2 = 1$. Además, el parámetro $t$ representa algebraicamente el doble del área del sector hiperbólico determinado por la curva, en completa analogía con el hecho de que el ángulo $t$ en radianes es el doble del área del sector circular en la circunferencia unitaria.
+por el Teorema 6.1 (Sección 6.3), de modo que describe la rama derecha de la **hipérbola equilátera unitaria** $x^2 - y^2 = 1$. Además, el parámetro $t$ es el doble del área del sector hiperbólico determinado por la curva (resultado que se demuestra con integrales en Cálculo Integral), en completa analogía con el hecho de que el ángulo $t$ en radianes es el doble del área del sector circular en la circunferencia unitaria.
 
-PONER GRAFICA AQUI: hipérbola equilátera $x^2 - y^2 = 1$ con la rama derecha parametrizada por $(\cosh t, \sinh t)$.
+![Hipérbola x² - y² = 1 con su rama derecha parametrizada por (cosh t, sinh t)](../Recursos/hiperbola_cosh_sinh.png)
 
 **Proposición 6.1 (Propiedades básicas de $\sinh$ y $\cosh$):**
 Para todo $x \in \mathbb{R}$ se verifican las siguientes propiedades:
@@ -931,7 +954,12 @@ La cota inferior de $\cosh$ se obtiene de la desigualdad $a + b \geq 2\sqrt{ab}$
 
 Los valores en el origen se calculan sustituyendo $x = 0$ en las definiciones.
 
-La monotonía de $\sinh$ puede justificarse observando que $e^x$ es creciente y $e^{-x}$ es decreciente, de modo que su diferencia es estrictamente creciente. Para $\cosh$, la función es par y alcanza su mínimo global en $x = 0$, por lo que decrece hacia la izquierda del origen y crece hacia la derecha. $\blacksquare$
+La monotonía de $\sinh$ puede justificarse observando que $e^x$ es creciente y $e^{-x}$ es decreciente, de modo que su diferencia es estrictamente creciente. Para $\cosh$, la función es par, de modo que basta estudiar $[0, +\infty)$. Sean $0 \le x_1 < x_2$. Entonces:
+$$\begin{align}
+\cosh(x_2) - \cosh(x_1) &= \dfrac{e^{x_2} - e^{x_1}}{2} + \dfrac{e^{-x_2} - e^{-x_1}}{2} \\[6pt]
+&= \dfrac{e^{x_2} - e^{x_1}}{2}\Bigl(1 - e^{-(x_1 + x_2)}\Bigr) > 0
+\end{align}$$
+porque $e^{x_2} > e^{x_1}$ y $x_1 + x_2 > 0$ implica $e^{-(x_1 + x_2)} < 1$. Así, $\cosh$ es estrictamente creciente en $[0, +\infty)$ y, por paridad, estrictamente decreciente en $(-\infty, 0]$. $\blacksquare$
 
 ### 6.3 Identidad fundamental
 
@@ -971,7 +999,7 @@ Se definen las funciones:
 **Proposición 6.2 (Comportamiento asintótico y paridad de $\tanh$):**
 La función $\tanh$ es impar, estrictamente creciente en $\mathbb{R}$, y satisface:
 $$\lim_{x \to +\infty} \tanh(x) = 1, \qquad \lim_{x \to -\infty} \tanh(x) = -1$$
-Por tanto, su gráfica tiene asíntotas horizontales $y = 1$ e $y = -1$.
+Por tanto, su gráfica tiene asíntotas horizontales $y = 1$ e $y = -1$. Los límites se formalizan en el tema de Límites y Continuidad; aquí se interpretan como el comportamiento de $\tanh(x)$ cuando $|x|$ crece sin cota.
 
 **Demostración:**
 La imparidad se sigue de la imparidad de $\sinh$ y la paridad de $\cosh$:
@@ -979,9 +1007,11 @@ $$\tanh(-x) = \dfrac{\sinh(-x)}{\cosh(-x)} = \dfrac{-\sinh(x)}{\cosh(x)} = -\tan
 
 Para los límites, multiplicamos numerador y denominador de la expresión exponencial por $e^{-x}$:
 $$\tanh(x) = \dfrac{1 - e^{-2x}}{1 + e^{-2x}}$$
-Cuando $x \to +\infty$, se tiene $e^{-2x} \to 0$, de modo que $\tanh(x) \to 1$. Cuando $x \to -\infty$, se escribe $\tanh(x) = \dfrac{e^{2x} - 1}{e^{2x} + 1}$, y como $e^{2x} \to 0$, se obtiene $\tanh(x) \to -1$. La monotonía estricta se deduce del crecimiento de $\sinh$ y de que $\cosh$ es positiva. $\blacksquare$
+Cuando $x \to +\infty$, se tiene $e^{-2x} \to 0$, de modo que $\tanh(x) \to 1$. Cuando $x \to -\infty$, se escribe $\tanh(x) = \dfrac{e^{2x} - 1}{e^{2x} + 1}$, y como $e^{2x} \to 0$, se obtiene $\tanh(x) \to -1$. La monotonía estricta se obtiene de la expresión
+$$\tanh(x) = 1 - \dfrac{2}{e^{2x} + 1}$$
+ya que $e^{2x} + 1$ es positiva y estrictamente creciente, de modo que $\dfrac{2}{e^{2x} + 1}$ es estrictamente decreciente y $\tanh$ es estrictamente creciente. $\blacksquare$
 
-PONER GRAFICA AQUI: gráfica de $y = \tanh(x)$ con las asíntotas horizontales $y = 1$ e $y = -1$.
+![Gráfica de tanh(x) con las asíntotas horizontales y = 1 e y = -1](../Recursos/tanh.png)
 
 ### 6.5 Ejemplos
 
@@ -1038,11 +1068,27 @@ $$\sinh(2x) = 2\sinh(x)\cosh(x)$$
 tiene exactamente la misma estructura que la identidad circular $\sin(2x) = 2\sin(x)\cos(x)$. Sin embargo, la demostración hiperbólica se obtiene directamente de las definiciones:
 $$2\sinh(x)\cosh(x) = 2 \cdot \dfrac{e^x - e^{-x}}{2} \cdot \dfrac{e^x + e^{-x}}{2} = \dfrac{e^{2x} - e^{-2x}}{2} = \sinh(2x)$$
 
-Algunas identidades adicionales que aparecen con frecuencia son:
-- $\cosh(2x) = \cosh^2(x) + \sinh^2(x)$ (compare con $\cos(2x) = \cos^2(x) - \sin^2(x)$)
-- $\cosh^2(x) - \sinh^2(x) = 1$ (la identidad fundamental)
-- $\sinh(x \pm y) = \sinh(x)\cosh(y) \pm \cosh(x)\sinh(y)$
-- $\cosh(x \pm y) = \cosh(x)\cosh(y) \pm \sinh(x)\sinh(y)$
+**Proposición 6.3 (Identidades hiperbólicas):**
+Para todo $x, y \in \mathbb{R}$ se verifican:
+
+1. $\cosh(x + y) = \cosh(x)\cosh(y) + \sinh(x)\sinh(y)$ y $\cosh(x - y) = \cosh(x)\cosh(y) - \sinh(x)\sinh(y)$.
+2. $\sinh(x + y) = \sinh(x)\cosh(y) + \cosh(x)\sinh(y)$ y $\sinh(x - y) = \sinh(x)\cosh(y) - \cosh(x)\sinh(y)$.
+3. $\cosh(2x) = \cosh^2(x) + \sinh^2(x)$ (compare con $\cos(2x) = \cos^2(x) - \sin^2(x)$).
+
+La identidad $\cosh^2(x) - \sinh^2(x) = 1$ ya se demostró en el Teorema 6.1.
+
+**Demostración:**
+Para la primera fórmula de 1, se sustituyen las definiciones exponenciales:
+$$\begin{align}
+\cosh(x)\cosh(y) + \sinh(x)\sinh(y) &= \dfrac{(e^x + e^{-x})(e^y + e^{-y}) + (e^x - e^{-x})(e^y - e^{-y})}{4} \\[6pt]
+&= \dfrac{2e^{x+y} + 2e^{-(x+y)}}{4} = \cosh(x + y)
+\end{align}$$
+De forma análoga, para la primera fórmula de 2:
+$$\begin{align}
+\sinh(x)\cosh(y) + \cosh(x)\sinh(y) &= \dfrac{(e^x - e^{-x})(e^y + e^{-y}) + (e^x + e^{-x})(e^y - e^{-y})}{4} \\[6pt]
+&= \dfrac{2e^{x+y} - 2e^{-(x+y)}}{4} = \sinh(x + y)
+\end{align}$$
+Las fórmulas con $x - y$ se obtienen reemplazando $y$ por $-y$ y usando que $\cosh$ es par y $\sinh$ es impar. La identidad 3 es el caso $y = x$ de la primera fórmula de 1. $\blacksquare$
 
 La coincidencia formal entre ambas familias de identidades no es casual: está gobernada por la fórmula de Euler y el paso de argumentos reales a imaginarios. No obstante, conviene recordar que los signos no siempre se preservan, por lo que cada identidad hiperbólica debe verificarse algebraicamente antes de usarse.
 
@@ -1060,11 +1106,11 @@ Las funciones hiperbólicas aparecen de manera recurrente en contextos donde coe
 
 ### 6.8 Observaciones
 
-> **Observación (sobre las funciones inversas):** La definición y análisis formal de las funciones hiperbólicas inversas, como el argumento del seno hiperbólico $\operatorname{arsinh}(x)$ o el argumento del coseno hiperbólico $\operatorname{argcosh}(x)$, se posponen para secciones posteriores del curso, una vez establecidos de manera rigurosa los conceptos generales de inyectividad e invertibilidad de funciones reales.
+> **Observación (sobre las funciones inversas):** La definición y análisis formal de las funciones hiperbólicas inversas, como el argumento del seno hiperbólico $\operatorname{argsinh}(x)$ o el argumento del coseno hiperbólico $\operatorname{argcosh}(x)$, se posponen para secciones posteriores del curso, una vez establecidos de manera rigurosa los conceptos generales de inyectividad e invertibilidad de funciones reales.
 
 > **Observación (analogía trigonométrica):** Muchas identidades hiperbólicas pueden recordarse a partir de las identidades trigonométricas circulares cambiando el signo de los términos que contienen productos de dos senos hiperbólicos. Por ejemplo, la identidad circular $\cos^2(x) + \sin^2(x) = 1$ se convierte en $\cosh^2(x) - \sinh^2(x) = 1$. No obstante, esta regla mnemotécnica no sustituye una verificación algebraica directa.
 
-> **Observación (notación):** En la literatura en español se encuentran distintas notaciones para las funciones inversas hiperbólicas: $\operatorname{arsinh}(x)$, $\operatorname{argsinh}(x)$, $\operatorname{asinh}(x)$ para el seno hiperbólico inverso, y análogamente para las demás. Todas ellas se refieren al mismo objeto matemático.
+> **Observación (notación):** En la literatura en español se encuentran distintas notaciones para las funciones inversas hiperbólicas: $\operatorname{argsinh}(x)$ (la usada en este curso), $\operatorname{arsinh}(x)$, $\operatorname{asinh}(x)$ para el seno hiperbólico inverso, y análogamente para las demás. Todas ellas se refieren al mismo objeto matemático.
 
 ---
 
@@ -1072,7 +1118,7 @@ Las funciones hiperbólicas aparecen de manera recurrente en contextos donde coe
 
 Pensemos en una base de datos donde cada cliente debe recibir un número de identificación único, o en un teatro donde cada asiento debe estar ocupado, o en un salón de clases donde cada estudiante debe tener exactamente un pupitre. En cada caso, la relación entre dos conjuntos tiene propiedades distintas: a veces no se repiten valores, a veces no sobran elementos en el conjunto de llegada, y a veces ambas condiciones se cumplen a la vez. Estas tres situaciones corresponden, respectivamente, a las funciones inyectivas, sobreyectivas y biyectivas. Clasificar una función de este modo no es un ejercicio abstracto: es el primer paso para saber si una función puede invertirse, si preserva información, o si dos conjuntos tienen el mismo "tamaño".
 
-> **Nota histórica:** La noción moderna de función como correspondencia arbitraria entre conjuntos fue consolidada por **Peter Gustav Lejeune Dirichlet** en 1837, al separar la idea de función de la de fórmula explícita. Más tarde, a finales del siglo XIX, **Georg Cantor** utilizó las funciones biyectivas como herramienta fundamental para comparar el tamaño de conjuntos infinitos, demostrando que existen diferentes "grados" de infinito. La notación estándar $f: A \to B$ para indicar dominio y codominio fue popularizada por el grupo **Nicolas Bourbaki** en sus tratados de mediados del siglo XX.
+> **Nota histórica:** La noción moderna de función como correspondencia arbitraria entre conjuntos fue consolidada por **Peter Gustav Lejeune Dirichlet** en 1837, al separar la idea de función de la de fórmula explícita. Más tarde, a finales del siglo XIX, **Georg Cantor** utilizó las funciones biyectivas como herramienta fundamental para comparar el tamaño de conjuntos infinitos, demostrando que existen diferentes "grados" de infinito. La notación $f: A \to B$ para indicar dominio y codominio se difundió durante el siglo XX con el desarrollo de la matemática estructural.
 
 ### 7.1 Dominio, codominio e imagen
 
@@ -1088,7 +1134,7 @@ Dada una función $f: A \to B$:
 
 Siempre se cumple que $\text{Im}(f) \subseteq B$. La diferencia entre codominio e imagen es esencial: el codominio es parte de la definición de la función, mientras que la imagen es el resultado de evaluarla.
 
-PONER GRAFICA AQUI: diagrama de correspondencia entre dos conjuntos $A$ y $B$ mediante flechas, destacando el dominio, el codominio y la imagen como subconjunto del codominio.
+![Diagrama de dominio, codominio, imagen y preimagen de f(x) = x² con flechas de mapeo](../Recursos/dominio_codominio_imagen_preimagen.png)
 
 **Ejemplo 7.1 (Identificación de dominio, codominio e imagen):**
 Sea $f: \mathbb{R} \to \mathbb{R}$ definida por $f(x) = x^2$.
@@ -1115,7 +1161,7 @@ Una función real de variable real $f: \text{Dom}(f) \to \mathbb{R}$ es inyectiv
 **Demostración:**
 Si la función es inyectiva, dos valores distintos de $x$ no pueden tener la misma imagen $y$, por lo que ninguna recta horizontal puede cortar la gráfica en más de un punto. Recíprocamente, si toda recta horizontal corta la gráfica a lo sumo una vez, entonces para cada $y$ existe a lo sumo una preimagen, lo cual es precisamente la definición de inyectividad. $\blacksquare$
 
-PONER GRAFICA AQUI: ejemplo de prueba de la línea horizontal con una función inyectiva (por ejemplo, $f(x)=x^3$) y una no inyectiva (por ejemplo, $f(x)=x^2$), mostrando una recta horizontal que corta una sola vez en el primer caso y dos veces en el segundo.
+![Prueba de la recta horizontal: y = 3 corta a x³ una vez e y = 4 corta a x² dos veces](../Recursos/prueba_recta_horizontal.png)
 
 **Ejemplo 7.2 (Función lineal inyectiva):**
 Demostrar que la función $f: \mathbb{R} \to \mathbb{R}$ definida por $f(x) = 3x - 5$ es inyectiva.
@@ -1171,7 +1217,7 @@ Imaginemos un salón de clases donde cada estudiante está sentado en exactament
 **Definición 7.4 (Función Biyectiva):**
 Una función $f: A \to B$ es **biyectiva** si es simultáneamente inyectiva y sobreyectiva.
 
-PONER GRAFICA AQUI: diagrama de función biyectiva con conjuntos $A$ y $B$ del mismo tamaño finito, mostrando una correspondencia perfecta uno a uno mediante flechas.
+![Diagrama de la función biyectiva f(x) = 2x entre A = {1, 2, 3, 4} y B = {2, 4, 6, 8}](../Recursos/funcion_biyectiva.png)
 
 **Ejemplo 7.6 (Función lineal biyectiva):**
 Determinar si la función $f: \mathbb{R} \to \mathbb{R}$ definida por $f(x) = 2x + 1$ es biyectiva.
@@ -1224,7 +1270,7 @@ La clasificación de funciones no es un mero etiquetado teórico: responde pregu
 
 Pensemos en las operaciones cotidianas que hacemos y luego deshacemos: abrir y cerrar una puerta, encender y apagar una luz, o escribir y borrar un texto. En matemáticas, muchas funciones también admiten una operación que las revierte: si $f$ transforma $x$ en $y$, entonces su función inversa $f^{-1}$ devuelve $y$ a su valor original $x$. Saber cuándo una función puede invertirse, y cómo calcular esa inversa, es esencial para resolver ecuaciones, cambiar entre sistemas de coordenadas y comprender la simetría de muchas construcciones geométricas.
 
-> **Nota histórica:** La idea de función inversa aparece de manera implícita desde los inicios del cálculo: **Leonhard Euler** ya utilizaba relaciones funcionales inversas para conectar logaritmos con exponenciales, y arcos con trigonométricas. La notación moderna $f^{-1}$ fue sistematizada por el grupo **Nicolas Bourbaki** en el siglo XX, quienes también distinguieron con rigor entre la función inversa $f^{-1}$ y el recíproco algebraico $[f(x)]^{-1} = \frac{1}{f(x)}$.
+> **Nota histórica:** La idea de función inversa aparece de manera implícita desde los inicios del cálculo: **Leonhard Euler** ya utilizaba relaciones funcionales inversas para conectar logaritmos con exponenciales, y arcos con trigonométricas. La notación $f^{-1}$ para la función inversa se remonta a **John Herschel**, a comienzos del siglo XIX, y conviene distinguirla con rigor del recíproco algebraico $[f(x)]^{-1} = \frac{1}{f(x)}$.
 
 ### 8.1 Existencia y definición de la función inversa
 
@@ -1267,7 +1313,9 @@ $$\text{Dom}(f^{-1}) = \text{Im}(f) = B, \qquad \text{Im}(f^{-1}) = \text{Dom}(f
 Si $f: A \to B$ es biyectiva, entonces $(f^{-1})^{-1} = f$.
 
 **Demostración:**
-Por definición, $f^{-1}$ va de $B$ a $A$ y revierte la acción de $f$. Aplicar nuevamente la inversa devuelve la función original, es decir, $(f^{-1})^{-1}(x) = f(x)$ para todo $x \in A$. $\blacksquare$
+Sea $u = f^{-1}: B \to A$. Las identidades $u \circ f = \text{id}_A$ y $f \circ u = \text{id}_B$ muestran que $f$ es una inversa de $u$. Si $h$ es cualquier inversa de $u$, se tiene $h \circ u = \text{id}_B$, de modo que:
+$$h = h \circ \text{id}_A = h \circ (u \circ f) = (h \circ u) \circ f = \text{id}_B \circ f = f$$
+Por tanto, la inversa de $u$ es única y coincide con $f$, es decir, $(f^{-1})^{-1} = f$. $\blacksquare$
 
 **Proposición 8.3 (Simetría gráfica):**
 Las gráficas de $y = f(x)$ y $y = f^{-1}(x)$ son simétricas respecto a la recta identidad $y = x$.
@@ -1275,7 +1323,7 @@ Las gráficas de $y = f(x)$ y $y = f^{-1}(x)$ son simétricas respecto a la rect
 **Demostración:**
 Si $(a, b)$ pertenece a la gráfica de $f$, entonces $b = f(a)$, lo cual equivale a $a = f^{-1}(b)$. Por tanto, el punto $(b, a)$ pertenece a la gráfica de $f^{-1}$. La transformación $(a, b) \mapsto (b, a)$ es precisamente la reflexión respecto a la recta $y = x$. $\blacksquare$
 
-PONER GRAFICA AQUI: gráficas de $y = f(x)$, $y = f^{-1}(x)$ y la recta $y = x$ en el mismo sistema de ejes, mostrando la simetría por reflexión respecto a la diagonal.
+![Gráficas de y = a^x y y = log_a(x) simétricas respecto a la recta y = x](../Recursos/exp_log.png)
 
 **Proposición 8.4 (Monotonía):**
 Si $f$ es estrictamente creciente y biyectiva, entonces $f^{-1}$ también es estrictamente creciente. Análogamente, si $f$ es estrictamente decreciente y biyectiva, entonces $f^{-1}$ también es estrictamente decreciente.
@@ -1360,7 +1408,9 @@ x &= \sqrt[3]{y - 1}
 Por tanto:
 $$f^{-1}(x) = \sqrt[3]{x - 1}$$
 
-Toda función polinómica de grado impar es biyectiva de $\mathbb{R}$ en $\mathbb{R}$, por lo que admite inversa global.
+La función $x \mapsto x^3$ es estrictamente creciente y sobreyectiva en $\mathbb{R}$, por lo que $f$ es biyectiva y admite inversa global.
+
+> **Advertencia:** No todo polinomio de grado impar es inyectivo. Por ejemplo, $f(x) = x^3 - 3x$ cumple $f(0) = f(\sqrt{3}) = 0$. Lo que garantiza el grado impar es la sobreyectividad, resultado que se demuestra con el Teorema del Valor Intermedio en el tema de Límites y Continuidad.
 
 ### 8.4 Restricción del dominio
 
@@ -1404,7 +1454,7 @@ La posibilidad de invertir una función tiene consecuencias prácticas en múlti
 
 - **Cambios de coordenadas:** Muchas transformaciones geométricas, como las rotaciones o traslaciones, admiten inversas que permiten regresar al sistema de coordenadas original. Una transformación invertible debe ser, necesariamente, biyectiva.
 
-- **Termodinámica y procesos reversibles:** En física, un proceso reversible puede describirse mediante una función cuya inversa existe, de modo que el sistema puede regresar a su estado inicial sin dejar rastro en el entorno.
+- **Física (leyes de los gases):** A temperatura constante, la presión y el volumen de un gas ideal cumplen $P = \dfrac{c}{V}$ con $V > 0$. Esta función es biyectiva de $(0, +\infty)$ en sí mismo y coincide con su propia inversa, de modo que el volumen se expresa en términos de la presión con la misma fórmula: $V = \dfrac{c}{P}$.
 
 - **Instrumentación y calibración:** Un sensor puede modelarse como una función que asigna una magnitud física a una señal eléctrica. Si la función del sensor es biyectiva en el rango de operación, su inversa permite recuperar la magnitud física a partir de la señal medida.
 
@@ -1584,6 +1634,14 @@ Si $f: B \to C$ y $g: A \to B$ son ambas biyectivas, entonces $f \circ g: A \to 
 Además, la inversa de la composición satisface:
 $$(f \circ g)^{-1} = g^{-1} \circ f^{-1}$$
 
+**Demostración:**
+Por los Teoremas 9.1 y 9.2, $f \circ g$ es inyectiva y sobreyectiva, es decir, biyectiva. Para la inversa, se verifica que $g^{-1} \circ f^{-1}$ deshace a $f \circ g$ en ambos sentidos:
+$$\begin{align}
+(g^{-1} \circ f^{-1}) \circ (f \circ g) &= g^{-1} \circ (f^{-1} \circ f) \circ g = g^{-1} \circ \text{id}_B \circ g = \text{id}_A \\
+(f \circ g) \circ (g^{-1} \circ f^{-1}) &= f \circ (g \circ g^{-1}) \circ f^{-1} = f \circ \text{id}_B \circ f^{-1} = \text{id}_C
+\end{align}$$
+Por la unicidad de la inversa, $(f \circ g)^{-1} = g^{-1} \circ f^{-1}$. $\blacksquare$
+
 > **Observación:** La fórmula $(f \circ g)^{-1} = g^{-1} \circ f^{-1}$ refleja el hecho de que, al deshacer una sucesión de operaciones, se debe revertir el orden en que fueron aplicadas.
 
 **Ejemplo 9.8:**
@@ -1621,9 +1679,9 @@ $$(t \circ s \circ r)(x) = t(s(r(x))) = t(s(x+2)) = t((x+2)^2) = \frac{1}{(x+2)^
 Si $f(x) = 2x$, entonces:
 - $(f \circ f)(x) = f(f(x)) = f(2x) = 2(2x) = 4x = 2^2 x$
 - $(f \circ f \circ f)(x) = f(f(f(x))) = 8x = 2^3 x$
-- En general: $f^{(n)}(x) = 2^n x$ (composición $n$ veces)
+- En general: $f^{\circ n}(x) = 2^n x$ (composición $n$ veces)
 
-> **Nota:** La notación $f^{(n)}$ representa la composición iterada $\underbrace{f \circ f \circ \cdots \circ f}_{n \text{ veces}}$.
+> **Nota:** La notación $f^{\circ n}$ representa la composición iterada $\underbrace{f \circ f \circ \cdots \circ f}_{n \text{ veces}}$. Se evita escribir $f^{(n)}$ porque en cálculo esa notación denota la derivada $n$-ésima.
 
 ### 9.5 Aplicaciones
 
@@ -1641,14 +1699,15 @@ La composición de funciones aparece de manera recurrente tanto en matemáticas 
 
 > **Observación (no conmutatividad):** La composición de funciones raramente conmuta. Incluso cuando $f \circ g$ y $g \circ f$ están ambas definidas, en general representan transformaciones distintas. La no conmutatividad es una de las diferencias más importantes entre la composición y las operaciones aritméticas usuales con funciones.
 
-> **Observación (composición iterada):** Cuando una función se compone consigo misma repetidamente, surgen comportamientos de gran interés en dinámica de sistemas, teoría de fractales y análisis numérico. Estudiar la iteración $f^{(n)}$ permite analizar estabilidad, puntos fijos y convergencia de métodos iterativos.
+> **Observación (composición iterada):** Cuando una función se compone consigo misma repetidamente, surgen comportamientos de gran interés en dinámica de sistemas, teoría de fractales y análisis numérico. Estudiar la iteración $f^{\circ n}$ permite analizar estabilidad, puntos fijos y convergencia de métodos iterativos.
 
 ---
-## 10. Inversas de Funciones Trascendentes
+
+## 10. Inversas de Funciones Trigonométricas e Hiperbólicas
 
 Resolver una ecuación trigonométrica como $\sin(\theta) = \frac{1}{2}$ presenta una dificultad inmediata: sin restricciones adicionales, existen infinitos ángulos que satisfacen la igualdad porque el seno es periódico. Para poder despejar $\theta$ de manera unívoca es necesario restringir el dominio de la función trigonométrica a un intervalo donde sea inyectiva. Esta idea conduce a las funciones trigonométricas inversas, que son indispensables en física, ingeniería y cálculo integral. De manera análoga, las funciones hiperbólicas inversas surgen al despejar el argumento en las definiciones exponenciales de $\sinh$, $\cosh$ y $\tanh$.
 
-> **Nota histórica:** Las notaciones $\arcsin$, $\arccos$ y $\arctan$ se consolidaron en el siglo XVIII, en gran medida gracias al trabajo de **Leonhard Euler**, quien sistematizó el uso de funciones y sus inversas. El prefijo "arco" proviene de la interpretación geométrica: si $\theta = \arcsin(x)$, entonces $\theta$ es la medida de un arco cuyo seno vale $x$. Las funciones hiperbólicas inversas, en cambio, se expresan naturalmente mediante logaritmos, lo que las convierte en herramientas frecuentes en integración y ecuaciones diferenciales.
+> **Nota histórica:** Las notaciones $\arcsin$, $\arccos$ y $\arctan$ se consolidaron entre los siglos XVIII y XIX, a medida que el cálculo exigió recuperar ángulos a partir de sus razones trigonométricas. El prefijo "arco" proviene de la interpretación geométrica: si $\theta = \arcsin(x)$, entonces $\theta$ es la medida de un arco cuyo seno vale $x$. Las funciones hiperbólicas inversas, en cambio, se expresan naturalmente mediante logaritmos, lo que las convierte en herramientas frecuentes en integración y ecuaciones diferenciales.
 
 ### 10.1 Funciones trigonométricas inversas
 
@@ -1677,6 +1736,10 @@ La primera propiedad se sigue de que $\sin$ es impar en $\left[-\frac{\pi}{2}, \
 $$\sin(-\arcsin(x)) = -\sin(\arcsin(x)) = -x$$
 Por lo tanto $-\arcsin(x)$ es el único ángulo en $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ cuyo seno es $-x$, es decir, $\arcsin(-x) = -\arcsin(x)$.
 
+La segunda propiedad se obtiene de la identidad $\cos(\pi - \beta) = -\cos(\beta)$: si $\beta = \arccos(x) \in [0, \pi]$, entonces $\pi - \beta \in [0, \pi]$ y $\cos(\pi - \beta) = -x$. Como $\pi - \beta$ es el único ángulo de $[0, \pi]$ cuyo coseno es $-x$, se tiene $\arccos(-x) = \pi - \arccos(x)$.
+
+La tercera propiedad se demuestra como la primera: $\tan$ es impar, así que $\tan(-\arctan(x)) = -x$ y $-\arctan(x) \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, de donde $\arctan(-x) = -\arctan(x)$.
+
 La cuarta propiedad se obtiene observando que si $\alpha = \arcsin(x)$, entonces $\sin(\alpha) = x$ y $\alpha \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. Como $\cos\left(\frac{\pi}{2} - \alpha\right) = \sin(\alpha) = x$ y $\frac{\pi}{2} - \alpha \in [0, \pi]$, se tiene:
 $$\arccos(x) = \frac{\pi}{2} - \alpha = \frac{\pi}{2} - \arcsin(x)$$
 De donde $\arcsin(x) + \arccos(x) = \frac{\pi}{2}$. $\blacksquare$
@@ -1689,6 +1752,15 @@ Calcular los siguientes valores:
 
 ### 10.2 Funciones hiperbólicas inversas
 
+**Definición 10.4 (Funciones hiperbólicas inversas):**
+Se definen las siguientes funciones inversas:
+
+- $\operatorname{argsinh}: \mathbb{R} \to \mathbb{R}$, inversa de $\sinh: \mathbb{R} \to \mathbb{R}$.
+- $\operatorname{argcosh}: [1, +\infty) \to [0, +\infty)$, inversa de $\cosh$ **restringida** a $[0, +\infty)$. La restricción es necesaria porque $\cosh$ es par y, por tanto, no es inyectiva en $\mathbb{R}$.
+- $\operatorname{argtanh}: (-1, 1) \to \mathbb{R}$, inversa de $\tanh: \mathbb{R} \to (-1, 1)$.
+
+Cada una existe porque la función correspondiente, con el dominio y el codominio indicados, es biyectiva (Sección 6 y Teorema 8.1).
+
 **Proposición 10.2 (Fórmulas logarítmicas):**
 Las funciones hiperbólicas inversas admiten las siguientes expresiones mediante logaritmos naturales:
 
@@ -1696,7 +1768,8 @@ Las funciones hiperbólicas inversas admiten las siguientes expresiones mediante
 2. $\operatorname{argcosh}(x) = \ln\left(x + \sqrt{x^2 - 1}\right), \quad x \geq 1$.
 3. $\operatorname{argtanh}(x) = \dfrac{1}{2}\ln\left(\dfrac{1 + x}{1 - x}\right), \quad |x| < 1$.
 
-**Demostración (de la fórmula para argsinh):**
+**Demostración:**
+*Fórmula para $\operatorname{argsinh}$.*
 Sea $y = \operatorname{argsinh}(x)$. Entonces $x = \sinh(y) = \dfrac{e^y - e^{-y}}{2}$. Multiplicando por $2e^y$:
 $$2x e^y = e^{2y} - 1$$
 Reordenando se obtiene una ecuación cuadrática en $e^y$:
@@ -1707,7 +1780,19 @@ Como $e^y > 0$ para todo $y \in \mathbb{R}$, debemos elegir el signo positivo:
 $$e^y = x + \sqrt{x^2 + 1}$$
 Aplicando logaritmo natural:
 $$y = \ln\left(x + \sqrt{x^2 + 1}\right)$$
-Por lo tanto $\operatorname{argsinh}(x) = \ln\left(x + \sqrt{x^2 + 1}\right)$. $\blacksquare$
+Por lo tanto $\operatorname{argsinh}(x) = \ln\left(x + \sqrt{x^2 + 1}\right)$.
+
+*Fórmula para $\operatorname{argcosh}$.* Sea $y = \operatorname{argcosh}(x)$ con $y \geq 0$ y $x \geq 1$. Entonces $x = \cosh(y)$, y al multiplicar por $2e^y$ se obtiene $e^{2y} - 2x e^y + 1 = 0$, de donde:
+$$e^y = x \pm \sqrt{x^2 - 1}$$
+Como $y \geq 0$, se tiene $e^y \geq 1$. Las dos raíces son inversas entre sí, pues $(x + \sqrt{x^2 - 1})(x - \sqrt{x^2 - 1}) = 1$, así que la mayor es $x + \sqrt{x^2 - 1} \geq 1$ y es la que corresponde. Entonces $y = \ln\left(x + \sqrt{x^2 - 1}\right)$.
+
+*Fórmula para $\operatorname{argtanh}$.* Sea $y = \operatorname{argtanh}(x)$ con $|x| < 1$. Entonces:
+$$\begin{align}
+x &= \dfrac{e^{2y} - 1}{e^{2y} + 1} \\
+x\,e^{2y} + x &= e^{2y} - 1 \\
+e^{2y} &= \dfrac{1 + x}{1 - x}
+\end{align}$$
+Aplicando logaritmo natural, $y = \dfrac{1}{2}\ln\left(\dfrac{1 + x}{1 - x}\right)$. $\blacksquare$
 
 **Ejemplo 10.2:**
 - $\operatorname{argsinh}(0) = \ln(0 + 1) = 0$, que coincide con $\sinh(0) = 0$.
@@ -1718,7 +1803,7 @@ Por lo tanto $\operatorname{argsinh}(x) = \ln\left(x + \sqrt{x^2 + 1}\right)$. $
 
 Las funciones trigonométricas inversas aparecen cada vez que se conoce una razón trigonométrica y se desea recuperar el ángulo asociado. En navegación y astronomía permiten calcular ángulos de elevación, acimut o fases orbitales a partir de medidas observables. En cálculo integral, son esenciales para evaluar integrales de la forma $\int \frac{dx}{\sqrt{1 - x^2}}$ o $\int \frac{dx}{1 + x^2}$.
 
-Las funciones hiperbólicas inversas aparecen con frecuencia en problemas de física y geometría. La función $\operatorname{argcosh}$ describe, por ejemplo, la forma de la catenaria invertida y aparece en la distancia hiperbólica del semiplano superior. La función $\operatorname{argsinh}$ surge al integrar expresiones como $\frac{1}{\sqrt{1 + x^2}}$ y en la parametrización de ciertas trayectorias relativistas.
+Las funciones hiperbólicas inversas aparecen con frecuencia en problemas de física y geometría. La función $\operatorname{argcosh}$ permite despejar $x$ en la ecuación de la catenaria $y = a\cosh\left(\frac{x}{a}\right)$, pues $x = \pm a\operatorname{argcosh}\left(\frac{y}{a}\right)$, y aparece en la distancia hiperbólica del semiplano superior. La función $\operatorname{argsinh}$ surge al integrar expresiones como $\frac{1}{\sqrt{1 + x^2}}$ y en la parametrización de ciertas trayectorias relativistas.
 
 ### 10.4 Observaciones
 
@@ -1727,6 +1812,7 @@ Las funciones hiperbólicas inversas aparecen con frecuencia en problemas de fí
 > **Observación (dominio y rango):** El dominio y el rango de las funciones trigonométricas inversas están determinados por la restricción que hace a la función original inyectiva. Cambiar el intervalo de restricción cambiaría la función inversa obtenida, por lo que las elecciones $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ para el seno, $[0, \pi]$ para el coseno y $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ para la tangente son convenciones estándar que conviene recordar.
 
 ---
+
 ## 11. Cónicas y Funciones
 
 Las secciones cónicas son curvas que aparecen constantemente en modelos físicos e ingenieriles: órbitas planetarias, reflectores, antenas y sistemas de navegación. Sin embargo, desde el punto de vista funcional presentan una dificultad inmediata: la mayoría no son funciones $y = f(x)$ en su totalidad. El círculo, la elipse y la hipérbola horizontal asignan dos valores de $y$ a un mismo $x$, por lo que es necesario dividirlas en ramas. Esta sección no repite la teoría de cónicas, que se desarrolla con todo rigor en [[Clase 8 - Cónicas]], sino que se concentra en cómo extraer funciones de ellas paso a paso.
@@ -1737,7 +1823,7 @@ Para obtener funciones $y = f(x)$ a partir de una ecuación implícita de una c�
 
 1. **Aislar el término en $y$**: mover todos los términos que contengan $y$ a un lado de la ecuación y el resto al otro.
 2. **Despejar $y$**: aplicar raíces, divisiones u otras operaciones para obtener una expresión de la forma $y = \dots$.
-3. **Interpretar el signo $\pm$**: si aparece una raíz cuadrada, la ecuación original contiene simultáneamente los dos signos. Cada signo determina una **rama** de la cónica.
+3. **Interpretar el signo $\pm$**: si aparece una raíz cuadrada, la ecuación original contiene simultáneamente los dos signos. Cada signo determina una **rama funcional** (una función $y = f(x)$ que satisface la ecuación, véase la Definición 12.1; no debe confundirse con las dos ramas o componentes de una hipérbola de la Clase 8) de la cónica.
 4. **Determinar el dominio**: la expresión bajo la raíz (o cualquier otra restricción) debe ser no negativa. El conjunto de $x$ que cumple esta condición es el dominio de cada rama.
 
 A continuación se aplica este procedimiento a cada cónica básica. Al final se presenta una tabla resumen.
@@ -1752,7 +1838,7 @@ Restamos $x^2$ en ambos lados:
 $$y^2 = r^2 - x^2$$
 
 **Paso 2: despejar $y$.**
-Tomamos raíz cuadrada en ambos lados. Recuerde que $\sqrt{y^2} = |y|$, por lo que debemos considerar ambos signos:
+Tomamos raíz cuadrada en ambos lados. Se recuerda que $\sqrt{y^2} = |y|$, por lo que debemos considerar ambos signos:
 $$|y| = \sqrt{r^2 - x^2}$$
 $$y = \pm\sqrt{r^2 - x^2}$$
 
@@ -1834,10 +1920,14 @@ En este caso $y$ ya aparece despejada, por lo que la ecuación **sí define dire
 $$f(x) = a(x - h)^2 + k$$
 con dominio $\mathbb{R}$. Si el vértice está en el origen, esto se reduce a $f(x) = ax^2$.
 
+Esta forma se relaciona con la ecuación canónica $(x - h)^2 = 4p(y - k)$ de la Clase 8 mediante $a = \dfrac{1}{4p}$.
+
 #### 11.4.2 Parábola de eje horizontal
 
 Su ecuación canónica es:
 $$x = a(y - k)^2 + h$$
+
+Aquí también $a = \dfrac{1}{4p}$, respecto de la ecuación canónica $(y - k)^2 = 4p(x - h)$ de la Clase 8.
 
 Aquí $x$ está en función de $y$, no al revés. Para expresar $y$ en términos de $x$ se procede así.
 
@@ -2006,6 +2096,11 @@ $$F(x, y) = 0$$
 
 relaciona a $x$ e $y$ sin que una de las variables aparezca necesariamente despejada. Decimos que esta ecuación **define implícitamente** a $y$ como función de $x$ cuando, al despejar $y$, obtenemos una o más expresiones del tipo $y = f(x)$.
 
+**Definición 12.1 (Función definida implícitamente):**
+Sea $F(x, y) = 0$ una ecuación en las variables $x$ e $y$. Una función $f: I \subseteq \mathbb{R} \to \mathbb{R}$ está **definida implícitamente** por la ecuación si:
+$$F\bigl(x, f(x)\bigr) = 0, \qquad \forall x \in I$$
+Cada una de estas funciones se denomina **rama funcional** de la ecuación.
+
 **Ejemplo 12.1:**
 La ecuación $2x + 3y = 6$ está dada de forma implícita, pero despejar $y$ es inmediato:
 $$\begin{align}
@@ -2028,37 +2123,39 @@ Cada signo determina una rama:
 
 La ecuación completa representa el círculo, pero cada rama por separado sí es una función.
 
-### 12.2 Despejando $y$ en las cónicas
+### 12.2 Despejando $y$ cuando la ecuación es cuadrática en $y$
 
-En la sección anterior vimos que las cónicas pueden escribirse de forma implícita. Ahora retomamos esas ecuaciones y las despejamos paso a paso, obteniendo las ramas funcionales correspondientes.
+Los casos de la Sección 11 (círculo, elipse, parábola e hipérbola con ejes paralelos a los coordenados) se despejan con raíces cuadradas directas, y el Ejemplo 12.2 repite esa idea en una circunferencia concreta. Cuando la ecuación contiene un término mixto $xy$ o términos lineales en $y$, se la trata como una ecuación cuadrática en $y$ y se aplica la fórmula cuadrática.
 
-**Ejemplo 12.3 (Elipse):**
-Para la elipse $\frac{x^2}{16} + \frac{y^2}{9} = 1$, se tiene:
+**Ejemplo 12.3 (Elipse rotada):**
+Despejar $y$ en $x^2 + xy + y^2 = 3$.
+
+Escrita como ecuación cuadrática en $y$, se tiene $y^2 + xy + (x^2 - 3) = 0$. Por la fórmula cuadrática:
 $$\begin{align}
-\frac{y^2}{9} &= 1 - \frac{x^2}{16} \\
-y^2 &= 9\left(1 - \frac{x^2}{16}\right) = \frac{9}{16}(16 - x^2) \\
-y &= \pm\frac{3}{4}\sqrt{16 - x^2}
+y &= \frac{-x \pm \sqrt{x^2 - 4(x^2 - 3)}}{2} \\
+&= \frac{-x \pm \sqrt{12 - 3x^2}}{2}
 \end{align}$$
 
-Las ramas son $f_1(x) = \frac{3}{4}\sqrt{16 - x^2}$ y $f_2(x) = -\frac{3}{4}\sqrt{16 - x^2}$, ambas con dominio $[-4, 4]$.
+El radicando es no negativo si y solo si $12 - 3x^2 \geq 0$, es decir, $|x| \leq 2$. Las ramas funcionales son:
+$$f_1(x) = \frac{-x + \sqrt{12 - 3x^2}}{2}, \qquad f_2(x) = \frac{-x - \sqrt{12 - 3x^2}}{2}$$
+ambas con dominio $[-2, 2]$. La presencia del término mixto $xy$ indica una cónica rotada (Clase 8); como $B^2 - 4AC = 1 - 4 = -3 < 0$, se trata de una elipse.
 
-**Ejemplo 12.4 (Parábola horizontal):**
-Para la parábola $x = y^2$, se tiene:
+**Ejemplo 12.4 (Parábola horizontal desplazada):**
+Despejar $y$ en $x = y^2 - 4y + 3$.
+
+Completando cuadrados en $y$:
 $$\begin{align}
-y^2 &= x \\
-y &= \pm\sqrt{x}
+x &= (y - 2)^2 - 1 \\
+(y - 2)^2 &= x + 1 \\
+y &= 2 \pm \sqrt{x + 1}
 \end{align}$$
 
-Las ramas son $f_1(x) = \sqrt{x}$ y $f_2(x) = -\sqrt{x}$, con dominio $[0, +\infty)$.
+Las ramas funcionales son $f_1(x) = 2 + \sqrt{x + 1}$ y $f_2(x) = 2 - \sqrt{x + 1}$, con dominio $[-1, +\infty)$.
 
-**Ejemplo 12.5 (Hipérbola):**
-Para la hipérbola $x^2 - y^2 = 1$, se tiene:
-$$\begin{align}
-y^2 &= x^2 - 1 \\
-y &= \pm\sqrt{x^2 - 1}
-\end{align}$$
+**Ejemplo 12.5 (Hipérbola con asíntotas en los ejes):**
+Despejar $y$ en $xy = 1$.
 
-Las ramas son $f_1(x) = \sqrt{x^2 - 1}$ y $f_2(x) = -\sqrt{x^2 - 1}$, con dominio $(-\infty, -1] \cup [1, +\infty)$.
+Para $x \neq 0$ se obtiene directamente $y = \dfrac{1}{x}$. Aunque la ecuación describe una hipérbola (rotada $45°$, pues $B^2 - 4AC = 1 > 0$), una sola función con dominio $\mathbb{R}\setminus\{0\}$ describe toda la curva: sus dos ramas como hipérbola corresponden a $x > 0$ y $x < 0$.
 
 ### 12.3 Cuando no se puede despejar fácilmente
 
@@ -2074,7 +2171,14 @@ con $a > 0$, es un ejemplo clásico. Aunque algebraicamente es posible despejar 
 La curva:
 $$(x^2 + y^2)^2 = 2a^2(x^2 - y^2)$$
 
-con $a > 0$, tiene forma de "8". Despejar $y$ de manera sencilla no es viable, por lo que la descripción implícita es la forma natural de estudiarla.
+con $a > 0$, tiene forma de "8". Aunque no lo parezca, es una ecuación bicuadrada en $y$ y sí puede despejarse. Al escribir $t = y^2$ se obtiene una ecuación cuadrática en $t$:
+$$\begin{align}
+t^2 + 2(x^2 + a^2)\,t + x^4 - 2a^2x^2 &= 0 \\
+t &= -(x^2 + a^2) \pm \sqrt{a^4 + 4a^2x^2}
+\end{align}$$
+La raíz con signo negativo da $t < 0$ para todo $x$, así que solo es válida la positiva, y exige $t \geq 0$, es decir, $x^2 \leq 2a^2$. Por tanto:
+$$y = \pm\sqrt{\sqrt{a^4 + 4a^2x^2} - x^2 - a^2}, \qquad |x| \leq a\sqrt{2}$$
+La expresión es mucho menos compacta y simétrica que la ecuación original, por lo que la descripción implícita sigue siendo la forma natural de estudiar la curva.
 
 ### 12.4 Aplicaciones
 
