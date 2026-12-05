@@ -101,7 +101,7 @@ Comenzamos con $y = g(x)$. Sustituimos $x$ por $b(x - h)$, lo cual comprime o ex
 Graficar $f(x) = \dfrac{x^2}{2} + 5$.
 
 Se identifica la función base $g(x) = x^2$ y se reescribe:
-$$f(x) = \frac{1}{2}\,g(x) + 5$$
+$$f(x) = \dfrac{1}{2}\,g(x) + 5$$
 
 Las transformaciones son, en orden:
 
@@ -117,7 +117,7 @@ Las transformaciones son, en orden:
 Determinar el desplazamiento que lleva $f(x) = |3x|$ a $g(x) = |3x + 1|$.
 
 Factorizando el coeficiente de $x$ en el argumento de $g$:
-$$g(x) = |3x + 1| = \left|3\left(x + \frac{1}{3}\right)\right| = f\left(x + \frac{1}{3}\right)$$
+$$g(x) = |3x + 1| = \left|3\left(x + \dfrac{1}{3}\right)\right| = f\left(x + \dfrac{1}{3}\right)$$
 
 El desplazamiento real de la gráfica con respecto a $|3x|$ es de $\frac{1}{3}$ de unidad hacia la **izquierda**, no de $1$ unidad entera. Leer el "$+1$" como desplazamiento directo, sin factorizar primero el $3$, es el error más frecuente al realizar este tipo de transformaciones.
 
@@ -130,7 +130,7 @@ Las traslaciones, escalados y reflexiones respecto a los ejes transforman una fu
 Sea $f: D \subseteq \mathbb{R} \to \mathbb{R}$ una función.
 
 - **Reflexión respecto a la recta horizontal $y = c$**: la imagen reflejada $(x, y')$ satisface que $c$ es el punto medio entre $f(x)$ e $y'$. Por tanto:
-  $$\frac{f(x) + y'}{2} = c \quad \Longrightarrow \quad y' = 2c - f(x)$$
+  $$\dfrac{f(x) + y'}{2} = c \quad \Longrightarrow \quad y' = 2c - f(x)$$
   La curva reflejada es $y = 2c - f(x)$, que sí es una función.
 
 - **Reflexión respecto a la recta vertical $x = c$**: la imagen reflejada tiene abscisa $x'$ tal que $c$ es el punto medio entre $x$ y $x'$. Entonces:
@@ -181,7 +181,7 @@ y' = x
 $$
 
 Despejando $x$ de la primera ecuación y sustituyendo en la segunda:
-$$x = -\frac{1}{m}x' - \frac{b}{m} \quad \Longrightarrow \quad y' = -\frac{1}{m}x' - \frac{b}{m}$$
+$$x = -\dfrac{1}{m}x' - \dfrac{b}{m} \quad \Longrightarrow \quad y' = -\dfrac{1}{m}x' - \dfrac{b}{m}$$
 
 La recta rotada es otra recta cuya pendiente es $-\frac{1}{m}$, lo que ilustra algebraicamente la condición de perpendicularidad entre rectas.
 
@@ -300,18 +300,18 @@ Sea $f: D \subseteq \mathbb{R} \to \mathbb{R}$ una función con dominio simétri
 $$f(x) = f_p(x) + f_i(x), \quad \forall x \in D$$
 
 Las componentes están dadas explícitamente por:
-$$f_p(x) = \frac{f(x) + f(-x)}{2}, \qquad f_i(x) = \frac{f(x) - f(-x)}{2}$$
+$$f_p(x) = \dfrac{f(x) + f(-x)}{2}, \qquad f_i(x) = \dfrac{f(x) - f(-x)}{2}$$
 
 **Demostración:**
 Se demuestran existencia y unicidad.
 
 *Existencia.* Definimos $f_p$ y $f_i$ mediante las fórmulas anteriores. Sumando ambas expresiones:
-$$f_p(x) + f_i(x) = \frac{f(x) + f(-x)}{2} + \frac{f(x) - f(-x)}{2} = \frac{2f(x)}{2} = f(x)$$
+$$f_p(x) + f_i(x) = \dfrac{f(x) + f(-x)}{2} + \dfrac{f(x) - f(-x)}{2} = \dfrac{2f(x)}{2} = f(x)$$
 
 Además, evaluando en $-x$:
-$$f_p(-x) = \frac{f(-x) + f(x)}{2} = f_p(x)$$
+$$f_p(-x) = \dfrac{f(-x) + f(x)}{2} = f_p(x)$$
 por lo que $f_p$ es par. Análogamente:
-$$f_i(-x) = \frac{f(-x) - f(x)}{2} = -\frac{f(x) - f(-x)}{2} = -f_i(x)$$
+$$f_i(-x) = \dfrac{f(-x) - f(x)}{2} = -\dfrac{f(x) - f(-x)}{2} = -f_i(x)$$
 por lo que $f_i$ es impar.
 
 *Unicidad.* Supongamos que $f(x) = P(x) + I(x)$ con $P$ par e $I$ impar. Evaluando en $-x$ se obtiene:
@@ -322,7 +322,7 @@ f(x) &= P(x) + I(x) \\
 f(-x) &= P(x) - I(x)
 \end{align}$$
 se llega a:
-$$P(x) = \frac{f(x) + f(-x)}{2}, \qquad I(x) = \frac{f(x) - f(-x)}{2}$$
+$$P(x) = \dfrac{f(x) + f(-x)}{2}, \qquad I(x) = \dfrac{f(x) - f(-x)}{2}$$
 Por tanto, $P = f_p$ e $I = f_i$. $\blacksquare$
 
 **Ejemplo 2.4 (Descomposición de un polinomio):**
@@ -330,8 +330,8 @@ Descomponer $f(x) = x^2 + 2x + 3$ en sus partes par e impar.
 
 Primero se calcula $f(-x) = x^2 - 2x + 3$. Entonces:
 $$\begin{align}
-f_p(x) &= \frac{(x^2 + 2x + 3) + (x^2 - 2x + 3)}{2} = x^2 + 3 \\
-f_i(x) &= \frac{(x^2 + 2x + 3) - (x^2 - 2x + 3)}{2} = 2x
+f_p(x) &= \dfrac{(x^2 + 2x + 3) + (x^2 - 2x + 3)}{2} = x^2 + 3 \\
+f_i(x) &= \dfrac{(x^2 + 2x + 3) - (x^2 - 2x + 3)}{2} = 2x
 \end{align}$$
 
 Por tanto, $f(x) = (x^2 + 3) + 2x$, donde $x^2 + 3$ es par y $2x$ es impar.
@@ -341,8 +341,8 @@ Descomponer $f(x) = e^x$.
 
 Como $f(-x) = e^{-x}$, se tiene:
 $$\begin{align}
-f_p(x) &= \frac{e^x + e^{-x}}{2} \\
-f_i(x) &= \frac{e^x - e^{-x}}{2}
+f_p(x) &= \dfrac{e^x + e^{-x}}{2} \\
+f_i(x) &= \dfrac{e^x - e^{-x}}{2}
 \end{align}$$
 
 Estas expresiones definen, respectivamente, el **coseno hiperbólico** y el **seno hiperbólico**:
@@ -416,7 +416,7 @@ x & \text{si } x \geq 0
 \end{cases}$$
 
 Esta función aparece en ingeniería eléctrica, redes neuronales (como función de activación ReLU) y economía. También puede escribirse como:
-$$r(x) = \frac{x + |x|}{2}$$
+$$r(x) = \dfrac{x + |x|}{2}$$
 
 **Ejemplo 3.3 (Función definida por tres tramos):**
 Sea:
@@ -580,11 +580,11 @@ Muchos procesos de crecimiento no son ilimitados: una población aumenta rápida
 
 **Definición 4.6 (Función logística):**
 La función logística $f : \mathbb{R} \to (0, L)$ se define como:
-$$f(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
+$$f(x) = \dfrac{L}{1 + e^{-k(x - x_0)}}$$
 donde $L > 0$ es la cota superior, $k > 0$ es la tasa de crecimiento y $x_0 \in \mathbb{R}$ es el punto de inflexión.
 
 La forma más simple, con $L = 1$, $k = 1$ y $x_0 = 0$, se denomina **función sigmoide estándar**:
-$$\sigma(x) = \frac{1}{1 + e^{-x}}$$
+$$\sigma(x) = \dfrac{1}{1 + e^{-x}}$$
 
 La función sigmoide es ampliamente utilizada en aprendizaje automático como función de activación en redes neuronales y como salida en regresión logística, donde su recorrido $(0, 1)$ permite interpretar valores como probabilidades.
 
@@ -612,7 +612,7 @@ $$\operatorname{sinc}(x) = \begin{cases}
 \end{cases}$$
 
 El valor en $x = 0$ se elige para que la función sea continua, ya que en el tema de Límites se demostrará que:
-$$\lim_{x \to 0} \frac{\sin(x)}{x} = 1$$
+$$\lim_{x \to 0} \dfrac{\sin(x)}{x} = 1$$
 
 ### 4.6 Deltas: Kronecker y Dirac
 
@@ -696,7 +696,7 @@ Modela señales digitales y señales de reloj en sistemas computacionales.
 
 **Definición 4.16 (Onda triangular):**
 La onda triangular de período $T > 0$ puede expresarse mediante la parte fraccionaria:
-$$f(x) = \left| 2\left\{\frac{x}{T}\right\} - 1 \right|$$
+$$f(x) = \left| 2\left\{\dfrac{x}{T}\right\} - 1 \right|$$
 
 Es común en síntesis de audio y sistemas de barrido.
 
@@ -768,19 +768,19 @@ Su gráfica es la conocida onda diente de sierra.
 
 **Ejemplo 5.3 (Ondas de ingeniería):**
 La onda cuadrada y la onda triangular, definidas en la Sección 4, también son funciones periódicas. En ingeniería y física, al período $T$ (medido en segundos) se le asocia una **frecuencia** $f$ (medida en Hertz) mediante:
-$$f = \frac{1}{T}$$
+$$f = \dfrac{1}{T}$$
 
 ### 5.3 Efecto del escalado horizontal
 
 **Teorema 5.1 (Período de una función escalada):**
 Sea $f: D \to \mathbb{R}$ una función periódica con período fundamental $T$. Sea $c \in \mathbb{R}\setminus\{0\}$ y sea $g(x) = f(cx)$, definida para los $x$ tales que $cx \in D$. Entonces $g$ es periódica y un período de $g$ es:
-$$T_g = \frac{T}{|c|}$$
+$$T_g = \dfrac{T}{|c|}$$
 
 Si $T$ es el período fundamental de $f$, entonces $T/|c|$ es el período fundamental de $g$.
 
 **Demostración:**
 Sea $P = \frac{T}{|c|}$. Entonces:
-$$g(x + P) = f\bigl(c(x + P)\bigr) = f(cx + cP) = f\left(cx + \frac{c}{|c|}T\right)$$
+$$g(x + P) = f\bigl(c(x + P)\bigr) = f(cx + cP) = f\left(cx + \dfrac{c}{|c|}T\right)$$
 Como $f$ es periódica con período $T$, se tiene $f\left(cx + \frac{c}{|c|}T\right) = f(cx) = g(x)$. Por tanto, $P$ es un período de $g$.
 
 Para probar que $P$ es el período fundamental de $g$ (con $D = \mathbb{R}$), supongamos que existe un período $P'$ de $g$ con $0 < P' < P$. Entonces, para todo $x \in \mathbb{R}$:
@@ -791,7 +791,7 @@ Como $u = cx$ recorre todo $\mathbb{R}$, se tiene $f(u + cP') = f(u)$ para todo 
 Determinar el período de $h(x) = \sin(3x)$.
 
 La función base es $\sin(x)$, cuyo período fundamental es $2\pi$, y el factor de escalado es $c = 3$. Aplicando el teorema:
-$$T_h = \frac{2\pi}{3}$$
+$$T_h = \dfrac{2\pi}{3}$$
 
 La gráfica se comprime horizontalmente: ahora la onda completa un ciclo en un intervalo tres veces más corto.
 
@@ -801,16 +801,16 @@ La gráfica se comprime horizontalmente: ahora la onda completa un ciclo en un i
 Determinar el período fundamental de $f(x) = \cos\left(\frac{x}{4}\right)$.
 
 La función base es $\cos(x)$, con período fundamental $2\pi$, y el factor de escalado es $c = \frac{1}{4}$. Por tanto:
-$$T_f = \frac{2\pi}{1/4} = 8\pi$$
+$$T_f = \dfrac{2\pi}{1/4} = 8\pi$$
 
 **Ejemplo 5.6 (Potencias trigonométricas):**
 Determinar el período fundamental de $g(x) = \sin^2(x)$.
 
 Usando la identidad del ángulo doble:
-$$\sin^2(x) = \frac{1 - \cos(2x)}{2} = \frac{1}{2} - \frac{1}{2}\cos(2x)$$
+$$\sin^2(x) = \dfrac{1 - \cos(2x)}{2} = \dfrac{1}{2} - \dfrac{1}{2}\cos(2x)$$
 
 La función resultante es una traslación y escalado vertical de $\cos(2x)$, cuyo período es:
-$$T_g = \frac{2\pi}{2} = \pi$$
+$$T_g = \dfrac{2\pi}{2} = \pi$$
 
 Por tanto, el período fundamental de $\sin^2(x)$ es $\pi$.
 
@@ -818,7 +818,7 @@ Por tanto, el período fundamental de $\sin^2(x)$ es $\pi$.
 Determinar el período fundamental de $h(x) = \sin(2x) + \cos(3x)$.
 
 Los períodos de las componentes son:
-$$T_1 = \frac{2\pi}{2} = \pi, \qquad T_2 = \frac{2\pi}{3}$$
+$$T_1 = \dfrac{2\pi}{2} = \pi, \qquad T_2 = \dfrac{2\pi}{3}$$
 
 El período de la suma, si existe, es el menor número positivo que es múltiplo entero de ambos. Comparando múltiplos:
 - Múltiplos de $\pi$: $\pi, 2\pi, 3\pi, \ldots$
@@ -830,17 +830,17 @@ La primera coincidencia es $2\pi$, por lo que el período fundamental de $h$ es 
 Determinar si $p(x) = \sin(x) + \sin(\pi x)$ es periódica.
 
 Los períodos de las componentes son:
-$$T_1 = 2\pi, \qquad T_2 = \frac{2\pi}{\pi} = 2$$
+$$T_1 = 2\pi, \qquad T_2 = \dfrac{2\pi}{\pi} = 2$$
 
 Si $p$ fuera periódica con período $T > 0$, la igualdad $p(x + T) = p(x)$ equivaldría, por la identidad de suma a producto $\sin A - \sin B = 2\sin\frac{A - B}{2}\cos\frac{A + B}{2}$, a:
-$$\sin\frac{T}{2}\cos\left(x + \frac{T}{2}\right) + \sin\frac{\pi T}{2}\cos\left(\pi x + \frac{\pi T}{2}\right) = 0, \quad \forall x \in \mathbb{R}$$
+$$\sin\dfrac{T}{2}\cos\left(x + \dfrac{T}{2}\right) + \sin\dfrac{\pi T}{2}\cos\left(\pi x + \dfrac{\pi T}{2}\right) = 0, \quad \forall x \in \mathbb{R}$$
 Evaluando en $x = -\frac{T}{2}$ y en $x = -\frac{T}{2} + 2\pi$ se obtiene:
 $$\begin{align}
-\sin\frac{T}{2} + \sin\frac{\pi T}{2} &= 0 \\
-\sin\frac{T}{2} + \sin\frac{\pi T}{2}\cos(2\pi^2) &= 0
+\sin\dfrac{T}{2} + \sin\dfrac{\pi T}{2} &= 0 \\
+\sin\dfrac{T}{2} + \sin\dfrac{\pi T}{2}\cos(2\pi^2) &= 0
 \end{align}$$
 Restando: $\sin\frac{\pi T}{2}\bigl(1 - \cos(2\pi^2)\bigr) = 0$. Como $2\pi^2$ no es un múltiplo entero de $2\pi$ (si lo fuera, $\pi$ sería entero), se tiene $\cos(2\pi^2) \neq 1$, y por tanto $\sin\frac{\pi T}{2} = 0$ y también $\sin\frac{T}{2} = 0$. Existirían entonces enteros positivos $j, l$ con $T = 2j\pi$ y $T = 2l$, es decir:
-$$\pi = \frac{l}{j}$$
+$$\pi = \dfrac{l}{j}$$
 
 lo cual es imposible porque $\pi$ es irracional. Por tanto, $p(x)$ **no es periódica**. Este tipo de funciones se denomina **cuasiperiódica** y aparece en física, por ejemplo en el estudio de cristales cuasicristalinos.
 
@@ -1032,7 +1032,7 @@ Calcular el valor exacto de $\tanh(\ln 2)$.
 
 **Solución:**
 Usando la expresión exponencial de $\tanh$:
-$$\tanh(\ln 2) = \dfrac{e^{\ln 2} - e^{-\ln 2}}{e^{\ln 2} + e^{-\ln 2}} = \dfrac{2 - \frac{1}{2}}{2 + \frac{1}{2}} = \dfrac{\frac{3}{2}}{\frac{5}{2}} = \dfrac{3}{5}$$
+$$\tanh(\ln 2) = \dfrac{e^{\ln 2} - e^{-\ln 2}}{e^{\ln 2} + e^{-\ln 2}} = \dfrac{2 - \dfrac{1}{2}}{2 + \dfrac{1}{2}} = \dfrac{\dfrac{3}{2}}{\dfrac{5}{2}} = \dfrac{3}{5}$$
 
 Por lo tanto, $\tanh(\ln 2) = \dfrac{3}{5}$.
 
@@ -1041,8 +1041,8 @@ Verificar que $\cosh^2(\ln 3) - \sinh^2(\ln 3) = 1$ mediante cálculo directo.
 
 **Solución:**
 Calculamos por separado:
-$$\cosh(\ln 3) = \dfrac{3 + \frac{1}{3}}{2} = \dfrac{\frac{10}{3}}{2} = \dfrac{5}{3}$$
-$$\sinh(\ln 3) = \dfrac{3 - \frac{1}{3}}{2} = \dfrac{\frac{8}{3}}{2} = \dfrac{4}{3}$$
+$$\cosh(\ln 3) = \dfrac{3 + \dfrac{1}{3}}{2} = \dfrac{\dfrac{10}{3}}{2} = \dfrac{5}{3}$$
+$$\sinh(\ln 3) = \dfrac{3 - \dfrac{1}{3}}{2} = \dfrac{\dfrac{8}{3}}{2} = \dfrac{4}{3}$$
 
 Entonces:
 $$\cosh^2(\ln 3) - \sinh^2(\ln 3) = \left(\dfrac{5}{3}\right)^2 - \left(\dfrac{4}{3}\right)^2 = \dfrac{25}{9} - \dfrac{16}{9} = \dfrac{9}{9} = 1$$
@@ -1053,7 +1053,7 @@ Determinar las coordenadas del punto sobre la hipérbola $x^2 - y^2 = 1$ que cor
 
 **Solución:**
 El punto buscado es $(\cosh(\ln 2), \sinh(\ln 2))$. Calculamos:
-$$\cosh(\ln 2) = \dfrac{2 + \frac{1}{2}}{2} = \dfrac{5}{4}, \qquad \sinh(\ln 2) = \dfrac{2 - \frac{1}{2}}{2} = \dfrac{3}{4}$$
+$$\cosh(\ln 2) = \dfrac{2 + \dfrac{1}{2}}{2} = \dfrac{5}{4}, \qquad \sinh(\ln 2) = \dfrac{2 - \dfrac{1}{2}}{2} = \dfrac{3}{4}$$
 
 Así, el punto es $\left(\dfrac{5}{4}, \dfrac{3}{4}\right)$. Se verifica directamente que:
 $$\left(\dfrac{5}{4}\right)^2 - \left(\dfrac{3}{4}\right)^2 = \dfrac{25}{16} - \dfrac{9}{16} = \dfrac{16}{16} = 1$$
@@ -1348,16 +1348,16 @@ Escribimos $y = 2x + 3$ y despejamos $x$:
 $$\begin{align}
 y &= 2x + 3 \\
 y - 3 &= 2x \\
-x &= \frac{y - 3}{2}
+x &= \dfrac{y - 3}{2}
 \end{align}$$
 
 Por tanto:
-$$f^{-1}(x) = \frac{x - 3}{2}$$
+$$f^{-1}(x) = \dfrac{x - 3}{2}$$
 
 **Verificación:**
 $$\begin{align}
-(f \circ f^{-1})(x) &= f\left(\frac{x-3}{2}\right) = 2\left(\frac{x-3}{2}\right) + 3 = x \\
-(f^{-1} \circ f)(x) &= f^{-1}(2x+3) = \frac{(2x+3)-3}{2} = x
+(f \circ f^{-1})(x) &= f\left(\dfrac{x-3}{2}\right) = 2\left(\dfrac{x-3}{2}\right) + 3 = x \\
+(f^{-1} \circ f)(x) &= f^{-1}(2x+3) = \dfrac{(2x+3)-3}{2} = x
 \end{align}$$
 Ambas composiciones devuelven la identidad, como debe ser.
 
@@ -1371,11 +1371,11 @@ y(x - 2) &= 3x + 1 \\
 yx - 2y &= 3x + 1 \\
 yx - 3x &= 2y + 1 \\
 x(y - 3) &= 2y + 1 \\
-x &= \frac{2y + 1}{y - 3}
+x &= \dfrac{2y + 1}{y - 3}
 \end{align}$$
 
 Por tanto:
-$$f^{-1}(x) = \frac{2x + 1}{x - 3}, \qquad \text{con dominio } \mathbb{R} \setminus \{3\}$$
+$$f^{-1}(x) = \dfrac{2x + 1}{x - 3}, \qquad \text{con dominio } \mathbb{R} \setminus \{3\}$$
 
 Observemos que $f$ y $f^{-1}$ tienen la misma forma algebraica, salvo los coeficientes numéricos.
 
@@ -1527,7 +1527,7 @@ b) $(g \circ f)(x) = g(f(x)) = g(x^2) = x^2 + 1$
 Sean $f(x) = \frac{1}{x}$ y $g(x) = x^2 - 4$. Determinar el dominio de $(f \circ g)(x)$.
 
 **Solución:**
-$$(f \circ g)(x) = f(g(x)) = f(x^2 - 4) = \frac{1}{x^2 - 4}$$
+$$(f \circ g)(x) = f(g(x)) = f(x^2 - 4) = \dfrac{1}{x^2 - 4}$$
 
 **Dominio:**
 - $\text{Dom}(g) = \mathbb{R}$
@@ -1593,8 +1593,8 @@ Donde $\text{id}_A$ es la función identidad en $A$ y $\text{id}_B$ es la funci�
 
 **Ejemplo 9.7:**
 Si $f(x) = 2x + 3$, entonces $f^{-1}(x) = \frac{x-3}{2}$. Verificamos:
-$$(f^{-1} \circ f)(x) = f^{-1}(2x+3) = \frac{(2x+3)-3}{2} = \frac{2x}{2} = x = \text{id}(x)$$
-$$(f \circ f^{-1})(x) = f\left(\frac{x-3}{2}\right) = 2\left(\frac{x-3}{2}\right) + 3 = x - 3 + 3 = x = \text{id}(x)$$
+$$(f^{-1} \circ f)(x) = f^{-1}(2x+3) = \dfrac{(2x+3)-3}{2} = \dfrac{2x}{2} = x = \text{id}(x)$$
+$$(f \circ f^{-1})(x) = f\left(\dfrac{x-3}{2}\right) = 2\left(\dfrac{x-3}{2}\right) + 3 = x - 3 + 3 = x = \text{id}(x)$$
 
 ### 9.3 Composición y clasificación de funciones
 
@@ -1673,7 +1673,7 @@ Expresemos $h(x) = \frac{1}{(x+2)^2}$ como composición de tres funciones.
 - Entonces: $h = t \circ s \circ r$
 
 **Verificación:**
-$$(t \circ s \circ r)(x) = t(s(r(x))) = t(s(x+2)) = t((x+2)^2) = \frac{1}{(x+2)^2}$$
+$$(t \circ s \circ r)(x) = t(s(r(x))) = t(s(x+2)) = t((x+2)^2) = \dfrac{1}{(x+2)^2}$$
 
 **Ejemplo 9.11 (Composición iterada):**
 Si $f(x) = 2x$, entonces:
@@ -1713,7 +1713,7 @@ Resolver una ecuación trigonométrica como $\sin(\theta) = \frac{1}{2}$ present
 
 **Definición 10.1 (Arco seno):**
 La función **arcoseno** $\arcsin: [-1, 1] \to \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ es la inversa de la función $\sin: \left[-\frac{\pi}{2}, \frac{\pi}{2}\right] \to [-1, 1]$. Se define mediante:
-$$y = \arcsin(x) \iff \sin(y) = x, \quad y \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$$
+$$y = \arcsin(x) \iff \sin(y) = x, \quad y \in \left[-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right]$$
 
 **Definición 10.2 (Arco coseno):**
 La función **arcocoseno** $\arccos: [-1, 1] \to [0, \pi]$ es la inversa de la función $\cos: [0, \pi] \to [-1, 1]$. Se define mediante:
@@ -1721,7 +1721,7 @@ $$y = \arccos(x) \iff \cos(y) = x, \quad y \in [0, \pi]$$
 
 **Definición 10.3 (Arco tangente):**
 La función **arcotangente** $\arctan: \mathbb{R} \to \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ es la inversa de la función $\tan: \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \to \mathbb{R}$. Se define mediante:
-$$y = \arctan(x) \iff \tan(y) = x, \quad y \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$$
+$$y = \arctan(x) \iff \tan(y) = x, \quad y \in \left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$$
 
 **Proposición 10.1 (Propiedades de las funciones trigonométricas inversas):**
 Para todo $x$ en el dominio correspondiente se verifican las siguientes propiedades:
@@ -1741,7 +1741,7 @@ La segunda propiedad se obtiene de la identidad $\cos(\pi - \beta) = -\cos(\beta
 La tercera propiedad se demuestra como la primera: $\tan$ es impar, así que $\tan(-\arctan(x)) = -x$ y $-\arctan(x) \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, de donde $\arctan(-x) = -\arctan(x)$.
 
 La cuarta propiedad se obtiene observando que si $\alpha = \arcsin(x)$, entonces $\sin(\alpha) = x$ y $\alpha \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. Como $\cos\left(\frac{\pi}{2} - \alpha\right) = \sin(\alpha) = x$ y $\frac{\pi}{2} - \alpha \in [0, \pi]$, se tiene:
-$$\arccos(x) = \frac{\pi}{2} - \alpha = \frac{\pi}{2} - \arcsin(x)$$
+$$\arccos(x) = \dfrac{\pi}{2} - \alpha = \dfrac{\pi}{2} - \arcsin(x)$$
 De donde $\arcsin(x) + \arccos(x) = \frac{\pi}{2}$. $\blacksquare$
 
 **Ejemplo 10.1:**
@@ -1775,7 +1775,7 @@ $$2x e^y = e^{2y} - 1$$
 Reordenando se obtiene una ecuación cuadrática en $e^y$:
 $$e^{2y} - 2x e^y - 1 = 0$$
 Resolviendo:
-$$e^y = \frac{2x \pm \sqrt{4x^2 + 4}}{2} = x \pm \sqrt{x^2 + 1}$$
+$$e^y = \dfrac{2x \pm \sqrt{4x^2 + 4}}{2} = x \pm \sqrt{x^2 + 1}$$
 Como $e^y > 0$ para todo $y \in \mathbb{R}$, debemos elegir el signo positivo:
 $$e^y = x + \sqrt{x^2 + 1}$$
 Aplicando logaritmo natural:
@@ -1870,22 +1870,22 @@ con dominio común $[-3, 3]$.
 ### 11.3 La elipse
 
 La elipse centrada en el origen con semiejes $a > 0$ y $b > 0$ tiene ecuación:
-$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$$
+$$\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$$
 
 **Paso 1: aislar el término en $y$.**
-$$\frac{y^2}{b^2} = 1 - \frac{x^2}{a^2}$$
+$$\dfrac{y^2}{b^2} = 1 - \dfrac{x^2}{a^2}$$
 
 **Paso 2: despejar $y^2$ y luego $y$.**
 Multiplicamos por $b^2$:
-$$y^2 = b^2\left(1 - \frac{x^2}{a^2}\right) = \frac{b^2}{a^2}(a^2 - x^2)$$
+$$y^2 = b^2\left(1 - \dfrac{x^2}{a^2}\right) = \dfrac{b^2}{a^2}(a^2 - x^2)$$
 
 Tomamos raíz cuadrada:
-$$y = \pm\frac{b}{a}\sqrt{a^2 - x^2}$$
+$$y = \pm\dfrac{b}{a}\sqrt{a^2 - x^2}$$
 
 **Paso 3: identificar las ramas.**
 $$\begin{align}
-f_1(x) &= \frac{b}{a}\sqrt{a^2 - x^2} \quad \text{(rama superior)} \\
-f_2(x) &= -\frac{b}{a}\sqrt{a^2 - x^2} \quad \text{(rama inferior)}
+f_1(x) &= \dfrac{b}{a}\sqrt{a^2 - x^2} \quad \text{(rama superior)} \\
+f_2(x) &= -\dfrac{b}{a}\sqrt{a^2 - x^2} \quad \text{(rama inferior)}
 \end{align}$$
 
 **Paso 4: determinar el dominio.**
@@ -1898,13 +1898,13 @@ $$\text{Dom}(f_1) = \text{Dom}(f_2) = [-a, a]$$
 **Ejemplo 11.2:**
 Para la elipse $\frac{x^2}{16} + \frac{y^2}{9} = 1$, con $a = 4$ y $b = 3$, se obtiene:
 $$\begin{align}
-\frac{y^2}{9} &= 1 - \frac{x^2}{16} \\
-y^2 &= 9\left(1 - \frac{x^2}{16}\right) = \frac{9}{16}(16 - x^2) \\
-y &= \pm\frac{3}{4}\sqrt{16 - x^2}
+\dfrac{y^2}{9} &= 1 - \dfrac{x^2}{16} \\
+y^2 &= 9\left(1 - \dfrac{x^2}{16}\right) = \dfrac{9}{16}(16 - x^2) \\
+y &= \pm\dfrac{3}{4}\sqrt{16 - x^2}
 \end{align}$$
 
 Las ramas son:
-$$f_1(x) = \frac{3}{4}\sqrt{16 - x^2}, \qquad f_2(x) = -\frac{3}{4}\sqrt{16 - x^2}$$
+$$f_1(x) = \dfrac{3}{4}\sqrt{16 - x^2}, \qquad f_2(x) = -\dfrac{3}{4}\sqrt{16 - x^2}$$
 con dominio $[-4, 4]$.
 
 ### 11.4 La parábola
@@ -1933,15 +1933,15 @@ Aquí $x$ está en función de $y$, no al revés. Para expresar $y$ en términos
 
 **Paso 1: aislar $(y - k)^2$.**
 $$a(y - k)^2 = x - h$$
-$$ (y - k)^2 = \frac{x - h}{a}$$
+$$ (y - k)^2 = \dfrac{x - h}{a}$$
 
 **Paso 2: tomar raíz cuadrada.**
-$$y - k = \pm\sqrt{\frac{x - h}{a}}$$
+$$y - k = \pm\sqrt{\dfrac{x - h}{a}}$$
 
 **Paso 3: despejar $y$ e identificar ramas.**
 $$\begin{align}
-f_1(x) &= k + \sqrt{\frac{x - h}{a}} \quad \text{(rama superior)} \\
-f_2(x) &= k - \sqrt{\frac{x - h}{a}} \quad \text{(rama inferior)}
+f_1(x) &= k + \sqrt{\dfrac{x - h}{a}} \quad \text{(rama superior)} \\
+f_2(x) &= k - \sqrt{\dfrac{x - h}{a}} \quad \text{(rama inferior)}
 \end{align}$$
 
 **Paso 4: determinar el dominio.**
@@ -1961,22 +1961,22 @@ Las ramas son $f_1(x) = \sqrt{x}$ y $f_2(x) = -\sqrt{x}$, ambas con dominio $[0,
 #### 11.5.1 Hipérbola horizontal
 
 Su ecuación canónica centrada en el origen es:
-$$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$$
+$$\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$$
 
 **Paso 1: aislar el término en $y$.**
-$$\frac{y^2}{b^2} = \frac{x^2}{a^2} - 1$$
+$$\dfrac{y^2}{b^2} = \dfrac{x^2}{a^2} - 1$$
 
 **Paso 2: despejar $y^2$ y luego $y$.**
 Multiplicamos por $b^2$:
-$$y^2 = b^2\left(\frac{x^2}{a^2} - 1\right) = \frac{b^2}{a^2}(x^2 - a^2)$$
+$$y^2 = b^2\left(\dfrac{x^2}{a^2} - 1\right) = \dfrac{b^2}{a^2}(x^2 - a^2)$$
 
 Tomamos raíz cuadrada:
-$$y = \pm\frac{b}{a}\sqrt{x^2 - a^2}$$
+$$y = \pm\dfrac{b}{a}\sqrt{x^2 - a^2}$$
 
 **Paso 3: identificar las ramas.**
 $$\begin{align}
-f_1(x) &= \frac{b}{a}\sqrt{x^2 - a^2} \quad \text{(rama superior)} \\
-f_2(x) &= -\frac{b}{a}\sqrt{x^2 - a^2} \quad \text{(rama inferior)}
+f_1(x) &= \dfrac{b}{a}\sqrt{x^2 - a^2} \quad \text{(rama superior)} \\
+f_2(x) &= -\dfrac{b}{a}\sqrt{x^2 - a^2} \quad \text{(rama inferior)}
 \end{align}$$
 
 **Paso 4: determinar el dominio.**
@@ -1998,15 +1998,15 @@ Las ramas son $f_1(x) = \sqrt{x^2 - 1}$ y $f_2(x) = -\sqrt{x^2 - 1}$, con domini
 #### 11.5.2 Hipérbola vertical
 
 Su ecuación canónica centrada en el origen es:
-$$\frac{y^2}{b^2} - \frac{x^2}{a^2} = 1$$
+$$\dfrac{y^2}{b^2} - \dfrac{x^2}{a^2} = 1$$
 
 Procediendo de manera análoga se obtiene:
-$$y = \pm\frac{b}{a}\sqrt{x^2 + a^2}$$
+$$y = \pm\dfrac{b}{a}\sqrt{x^2 + a^2}$$
 
 En este caso $x^2 + a^2$ es siempre positivo, por lo que ambas ramas están definidas para todo $x \in \mathbb{R}$:
 $$\begin{align}
-f_1(x) &= \frac{b}{a}\sqrt{x^2 + a^2} \\
-f_2(x) &= -\frac{b}{a}\sqrt{x^2 + a^2}
+f_1(x) &= \dfrac{b}{a}\sqrt{x^2 + a^2} \\
+f_2(x) &= -\dfrac{b}{a}\sqrt{x^2 + a^2}
 \end{align}$$
 con dominio $\mathbb{R}$.
 
@@ -2105,7 +2105,7 @@ Cada una de estas funciones se denomina **rama funcional** de la ecuación.
 La ecuación $2x + 3y = 6$ está dada de forma implícita, pero despejar $y$ es inmediato:
 $$\begin{align}
 3y &= 6 - 2x \\
-y &= 2 - \frac{2}{3}x
+y &= 2 - \dfrac{2}{3}x
 \end{align}$$
 
 Por tanto, define explícitamente la función lineal $f(x) = 2 - \frac{2}{3}x$, con dominio $\mathbb{R}$.
@@ -2132,12 +2132,12 @@ Despejar $y$ en $x^2 + xy + y^2 = 3$.
 
 Escrita como ecuación cuadrática en $y$, se tiene $y^2 + xy + (x^2 - 3) = 0$. Por la fórmula cuadrática:
 $$\begin{align}
-y &= \frac{-x \pm \sqrt{x^2 - 4(x^2 - 3)}}{2} \\
-&= \frac{-x \pm \sqrt{12 - 3x^2}}{2}
+y &= \dfrac{-x \pm \sqrt{x^2 - 4(x^2 - 3)}}{2} \\
+&= \dfrac{-x \pm \sqrt{12 - 3x^2}}{2}
 \end{align}$$
 
 El radicando es no negativo si y solo si $12 - 3x^2 \geq 0$, es decir, $|x| \leq 2$. Las ramas funcionales son:
-$$f_1(x) = \frac{-x + \sqrt{12 - 3x^2}}{2}, \qquad f_2(x) = \frac{-x - \sqrt{12 - 3x^2}}{2}$$
+$$f_1(x) = \dfrac{-x + \sqrt{12 - 3x^2}}{2}, \qquad f_2(x) = \dfrac{-x - \sqrt{12 - 3x^2}}{2}$$
 ambas con dominio $[-2, 2]$. La presencia del término mixto $xy$ indica una cónica rotada (Clase 8); como $B^2 - 4AC = 1 - 4 = -3 < 0$, se trata de una elipse.
 
 **Ejemplo 12.4 (Parábola horizontal desplazada):**
