@@ -252,6 +252,8 @@ La función $f(x) = x^3$ es impar, pues:
 $$f(-x) = (-x)^3 = -x^3 = -f(x)$$
 Otras funciones impares elementales son $f(x) = \frac{1}{x}$ y $f(x) = \sin(x)$.
 
+![Gráficas de x² (simétrica respecto al eje Y) y x³ (simétrica respecto al origen)](../Recursos/paridad_x2_x3.png)
+
 ### 2.2 Propiedades algebraicas
 
 Las funciones pares e impares interactúan de manera predecible bajo sumas, productos y composiciones. Estas reglas permiten determinar la paridad de una función compleja sin volver a verificar la definición desde cero.
@@ -336,6 +338,8 @@ f_i(x) &= \dfrac{(x^2 + 2x + 3) - (x^2 - 2x + 3)}{2} = 2x
 
 Por tanto, $f(x) = (x^2 + 3) + 2x$, donde $x^2 + 3$ es par y $2x$ es impar.
 
+![Gráficas de f(x) = x² + 2x + 3 y de sus partes par x² + 3 e impar 2x](../Recursos/descomposicion_paridad.png)
+
 **Ejemplo 2.5 (Descomposición de la exponencial):**
 Descomponer $f(x) = e^x$.
 
@@ -418,6 +422,8 @@ x & \text{si } x \geq 0
 Esta función aparece en ingeniería eléctrica, redes neuronales (como función de activación ReLU) y economía. También puede escribirse como:
 $$r(x) = \dfrac{x + |x|}{2}$$
 
+![Gráficas de |x| y de la función rampa, cada una formada por dos tramos](../Recursos/valor_absoluto_rampa.png)
+
 **Ejemplo 3.3 (Función definida por tres tramos):**
 Sea:
 $$f(x) = \begin{cases}
@@ -440,6 +446,8 @@ $$C(k) = \begin{cases}
 \end{cases}$$
 
 donde $C(k)$ es el costo en dólares. Los tramos corresponden a rangos de consumo con tarifas progresivas.
+
+![Costo C(k) de la tarifa eléctrica escalonada, con tres tramos que se empalman en k = 100 y k = 300](../Recursos/tarifa_escalonada.png)
 
 ### 3.3 Dominio y evaluación
 
@@ -490,6 +498,8 @@ Para $x = 2$:
 - El valor en el punto es $g(2) = 2 + 3 = 5$.
 
 Como no coinciden, la gráfica presenta un salto en $x = 2$.
+
+![Función bien empalmada en x = 1 (Ejemplo 3.6) y función con salto en x = 2 (Ejemplo 3.7)](../Recursos/empalme_vs_salto.png)
 
 > **Nota:** El concepto formal de continuidad, junto con las definiciones precisas de límite lateral y discontinuidad, se estudiará en el tema de Límites y Continuidad.
 
@@ -548,6 +558,8 @@ Su gráfica es una función periódica de período 1 con forma de diente de sier
 **Ejemplo 4.2:**
 $$\{3.7\} = 0.7, \qquad \{-1.2\} = 0.8, \qquad \{5\} = 0$$
 
+![Gráficas de las funciones piso, techo y parte fraccionaria](../Recursos/piso_techo_fraccionaria.png)
+
 ### 4.2 Función signo y función de Heaviside
 
 Estas funciones modelan situaciones de "todo o nada": detectar el signo de una cantidad o el instante en que un fenómeno se activa. Son fundamentales en ingeniería de control, procesamiento de señales y sistemas dinámicos.
@@ -574,6 +586,8 @@ $$H(x) = \begin{cases}
 Ambas funciones se relacionan mediante:
 $$\operatorname{sgn}(x) = 2H(x) - 1, \quad \text{para } x \neq 0$$
 
+![Gráficas de la función signo y de la función de Heaviside](../Recursos/signo_heaviside.png)
+
 ### 4.3 Función logística (sigmoide)
 
 Muchos procesos de crecimiento no son ilimitados: una población aumenta rápidamente al principio, pero su tasa decrece al acercarse a la capacidad de carga del ambiente. El modelo que describe este comportamiento es la función logística.
@@ -588,6 +602,8 @@ $$\sigma(x) = \dfrac{1}{1 + e^{-x}}$$
 
 La función sigmoide es ampliamente utilizada en aprendizaje automático como función de activación en redes neuronales y como salida en regresión logística, donde su recorrido $(0, 1)$ permite interpretar valores como probabilidades.
 
+![Gráfica de la función sigmoide estándar con su asíntota y = 1](../Recursos/sigmoide.png)
+
 ### 4.4 Función gaussiana
 
 La función gaussiana describe la conocida "campana de Gauss". Aparece en probabilidad y estadística (distribución normal), física cuántica (paquetes de onda), óptica (perfiles de haces láser) y procesamiento de imágenes.
@@ -597,6 +613,8 @@ La función gaussiana estándar $f : \mathbb{R} \to (0, 1]$ se define como:
 $$f(x) = e^{-x^2}$$
 
 Es siempre positiva, alcanza su máximo $f(0) = 1$ y decrece simétricamente hacia cero en ambas direcciones.
+
+![Gráfica de la función gaussiana con su máximo en (0, 1)](../Recursos/gaussiana.png)
 
 > **Observación:** En Cálculo Integral se demuestra que $f(x) = e^{-x^2}$ no posee antiderivada elemental, pero el área bajo la curva en toda la recta real es $\sqrt{\pi}$.
 
@@ -613,6 +631,8 @@ $$\operatorname{sinc}(x) = \begin{cases}
 
 El valor en $x = 0$ se elige para que la función sea continua, ya que en el tema de Límites se demostrará que:
 $$\lim_{x \to 0} \dfrac{\sin(x)}{x} = 1$$
+
+![Gráfica de la función sinc con sinc(0) = 1](../Recursos/sinc.png)
 
 ### 4.6 Deltas: Kronecker y Dirac
 
@@ -699,6 +719,8 @@ La onda triangular de período $T > 0$ puede expresarse mediante la parte fracci
 $$f(x) = \left| 2\left\{\dfrac{x}{T}\right\} - 1 \right|$$
 
 Es común en síntesis de audio y sistemas de barrido.
+
+![Onda cuadrada sgn(sen x) y onda triangular de período 2](../Recursos/ondas_cuadrada_triangular.png)
 
 > **Observación:** Ambas ondas pueden descomponerse como sumas infinitas de senos y cosenos mediante series de Fourier, tema que se estudia en cursos de ecuaciones diferenciales y de señales y sistemas.
 
@@ -795,6 +817,8 @@ $$T_h = \dfrac{2\pi}{3}$$
 
 La gráfica se comprime horizontalmente: ahora la onda completa un ciclo en un intervalo tres veces más corto.
 
+![Gráficas de sen(x) con período 2π y de sen(3x) con período 2π/3](../Recursos/seno_escalado.png)
+
 ### 5.4 Cálculo de períodos en casos más complejos
 
 **Ejemplo 5.5 (Ensanchamiento horizontal):**
@@ -870,6 +894,8 @@ La función $f(x) = \arccos(\cos(x))$ no coincide con la función identidad en t
 $$f(x) = |x - 2k\pi| \quad \text{para } x \in [(2k-1)\pi, (2k+1)\pi], \ k \in \mathbb{Z}$$
 
 Este ejemplo muestra que la composición $f^{-1}(f(x))$ no siempre reduce a $x$: la inversión debe respetar los dominios y rangos de las funciones involucradas.
+
+![Gráficas de los Ejemplos 5.9 a 5.14: construcciones periódicas con parte fraccionaria, piso, signo y arcocoseno](../Recursos/periodicas_peculiares.png)
 
 ### 5.6 Aplicaciones
 
